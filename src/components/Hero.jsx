@@ -20,8 +20,23 @@ export default function Hero({ active = true }) {
   const timeRef = useRef(null);
   const [duration, setDuration] = useState(24);
   const [videoReady, setVideoReady] = useState(false);
+  const [isMobileView, setIsMobileView] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(max-width: 760px), (pointer: coarse)').matches
+      : false,
+  );
 
   useEffect(() => {
+    const query = window.matchMedia('(max-width: 760px), (pointer: coarse)');
+    const onChange = (event) => setIsMobileView(event.matches);
+    setIsMobileView(query.matches);
+    query.addEventListener?.('change', onChange);
+    return () => query.removeEventListener?.('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (isMobileView) return undefined;
+
     const track = trackRef.current;
     const video = videoRef.current;
     if (!track || !video) return undefined;
@@ -121,7 +136,127 @@ export default function Hero({ active = true }) {
       window.removeEventListener('scroll', requestUpdate);
       window.removeEventListener('resize', requestUpdate);
     };
-  }, []);
+  }, [isMobileView]);
+
+  useEffect(() => {
+    if (!isMobileView) return undefined;
+
+    const track = trackRef.current;
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let durationTime = 24;
+    let frame = 0;
+    let inView = true;
+    let lastSecond = -1;
+
+    video.pause();
+    video.loop = true;
+    video.muted = true;
+    video.playsInline = true;
+
+    const updateUi = () => {
+      durationTime = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 24;
+      const progress = Math.min(video.currentTime / durationTime, 1);
+
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress})`;
+      }
+
+      const second = Math.floor(video.currentTime);
+      if (timeRef.current && second !== lastSecond) {
+        timeRef.current.textContent = formatTime(video.currentTime);
+        lastSecond = second;
+      }
+    };
+
+    const removeGestureListeners = () => {
+      document.removeEventListener('touchstart', playVideo);
+      document.removeEventListener('pointerdown', playVideo);
+    };
+
+    const playVideo = () => {
+      if (reduced) return;
+      const promise = video.play();
+      if (promise?.then) {
+        promise.then(removeGestureListeners).catch(() => {});
+      }
+    };
+
+    const onMetadata = () => {
+      durationTime = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 24;
+      setDuration(durationTime);
+      updateUi();
+    };
+
+    const onLoadedData = () => {
+      setVideoReady(true);
+      updateUi();
+    };
+
+    const tick = () => {
+      if (!inView) {
+        frame = 0;
+        return;
+      }
+      updateUi();
+      frame = requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+
+    const stopLoop = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) {
+          playVideo();
+          startLoop();
+        } else {
+          video.pause();
+          stopLoop();
+        }
+      },
+      { threshold: 0.05 },
+    );
+
+    if (track) observer.observe(track);
+    video.addEventListener('loadedmetadata', onMetadata);
+    video.addEventListener('loadeddata', onLoadedData);
+    video.addEventListener('canplay', playVideo);
+    document.addEventListener('touchstart', playVideo, { passive: true });
+    document.addEventListener('pointerdown', playVideo, { passive: true });
+
+    try {
+      video.currentTime = 0;
+    } catch {
+      // Ignore seeks before metadata is ready.
+    }
+
+    if (video.readyState >= 1) onMetadata();
+    if (video.readyState >= 2) setVideoReady(true);
+    updateUi();
+    startLoop();
+    playVideo();
+
+    return () => {
+      stopLoop();
+      observer.disconnect();
+      video.pause();
+      video.loop = false;
+      video.removeEventListener('loadedmetadata', onMetadata);
+      video.removeEventListener('loadeddata', onLoadedData);
+      video.removeEventListener('canplay', playVideo);
+      removeGestureListeners();
+    };
+  }, [isMobileView]);
 
   const fade = (delay = 0) => ({
     initial: reduce ? false : { opacity: 0, y: 22 },
@@ -145,6 +280,8 @@ export default function Hero({ active = true }) {
             preload="auto"
             muted
             playsInline
+            autoPlay={isMobileView && !reduce}
+            loop={isMobileView}
             disablePictureInPicture
             tabIndex={-1}
           >
@@ -215,10 +352,13 @@ export default function Hero({ active = true }) {
               <span className="hero__scroll-circle">
                 <ArrowDown size={16} strokeWidth={1.4} />
               </span>
-              <span>SCROLL TO PLAY FILM</span>
+              <span>SCROLL TO {isMobileView ? 'EXPLORE' : 'PLAY FILM'}</span>
             </a>
 
-            <div className="hero__film" aria-label="Scroll-controlled construction film">
+            <div
+              className="hero__film"
+              aria-label={isMobileView ? 'Looping construction film' : 'Scroll-controlled construction film'}
+            >
               <span className="hero__film-label">
                 <i className={videoReady ? 'is-ready' : ''} aria-hidden="true" />
                 CONSTRUCTION FILM / 01
@@ -229,7 +369,9 @@ export default function Hero({ active = true }) {
               <span className="hero__film-time" ref={timeRef}>
                 00:00
               </span>
-              <span className="hero__film-duration">/ {formatTime(duration)}</span>
+              <span className="hero__film-duration">
+                {isMobileView ? '/ LOOP' : `/ ${formatTime(duration)}`}
+              </span>
             </div>
           </motion.div>
         </div>

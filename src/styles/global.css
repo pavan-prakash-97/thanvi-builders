@@ -4715,8 +4715,8 @@ button.contact-line:hover {
   }
 
   .hero-track {
-    height: 200vh;
-    height: 200svh;
+    height: 100vh;
+    height: 100svh;
   }
 
   .hero__grid {
@@ -5935,6 +5935,13 @@ button.contact-line:hover {
   .footer__bottom,
   .footer__top-btn {
     font-size: 7.5px;
+  }
+}
+
+@media (pointer: coarse) {
+  .hero-track {
+    height: 100vh;
+    height: 100svh;
   }
 }
 

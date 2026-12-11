@@ -33,7 +33,7 @@ The site is configured to use a hoisted `node_modules` layout because the build 
 
 ## Hero film
 
-The hero uses a muted 24-second construction time-lapse, pinned for a two-screen scroll track. Scroll progress maps directly to the film timeline; the final frame holds before the section releases. The film progress bar and timecode are reflected in the hero UI.
+The hero uses a muted 24-second construction time-lapse. On desktop it is pinned for a two-screen scroll track and scrubbed by scroll position. On mobile and touch-first devices it plays automatically as a muted looping video; the hero collapses to one screen and the progress/timecode follow playback. The film progress bar and timecode are reflected in the hero UI.
 
 Files:
 
@@ -107,7 +107,7 @@ The hero construction time-lapse was supplied by the client. Replace all stock i
 
 ## QA
 
-`scripts/qa-video.mjs` verifies scroll-driven video seeking, reverse scrubbing, and mobile behavior. `scripts/qa2.mjs` contains the broader Playwright interaction checks for navigation, filters, the project modal, the mobile menu, and the contact form. Screenshots are captured into `/qa`.
+`scripts/qa-video.mjs` verifies desktop scroll-driven video seeking and reverse scrubbing. `scripts/qa-mobile-loop.mjs` verifies mobile autoplay, looping, off-screen pausing, and resume-on-return. `scripts/qa2.mjs` contains the broader Playwright interaction checks for navigation, filters, the project modal, the mobile menu, and the contact form. Screenshots are captured into `/qa`.
 
 ## Accessibility notes
 
@@ -115,7 +115,7 @@ The hero construction time-lapse was supplied by the client. Replace all stock i
 - Project filtering uses pressed states and labelled controls.
 - The project modal traps no focus, but supports Escape and overlay dismissal; add a full focus trap if your compliance requirements demand it.
 - The contact form uses associated labels, `aria-invalid`, and inline error descriptions.
-- The hero film is muted, plays inline, and is scroll-controlled rather than autoplaying. Reduced-motion preferences disable the intro, pinning, and film scrubbing, leaving the poster frame.
+- The hero film is muted, plays inline, and loops automatically on touch-first devices. Desktop uses scroll-scrubbing. Reduced-motion preferences disable the intro, pinning, autoplay, and film scrubbing, leaving the poster frame.
 - Decorative media and 3D canvases are hidden from assistive technology.
 
 # thanvi-builders
