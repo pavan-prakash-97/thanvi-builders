@@ -1547,36 +1547,13 @@ ul {
 }
 
 .about__video-control {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 5;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(243, 242, 237, 0.3);
-  border-radius: 50%;
-  background: rgba(20, 21, 20, 0.34);
-  color: var(--off-white);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.3s var(--ease-out);
-}
-
-.about__video-control:hover {
-  border-color: var(--bronze);
-  background: rgba(168, 140, 104, 0.72);
-  transform: scale(1.05);
+  display: none;
 }
 
 .about__inset {
   position: absolute;
   right: -8%;
-  bottom: 0;
+  bottom: -28px;
   z-index: 3;
   width: 38%;
   max-width: 240px;
@@ -1689,9 +1666,9 @@ ul {
 
 .about__values {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0 30px;
-  margin-top: 47px;
+  margin-top: clamp(56px, 6.5vw, 92px);
   border-top: 1px solid var(--line);
 }
 
@@ -4420,6 +4397,7 @@ button.contact-line:hover {
   .about__inset {
     right: -4%;
     width: 32%;
+    bottom: -22px;
   }
 
   .about__content {
@@ -4431,7 +4409,8 @@ button.contact-line:hover {
   }
 
   .about__values {
-    max-width: 720px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
   }
 
   .services__heading-row,
@@ -4922,6 +4901,7 @@ button.contact-line:hover {
     width: 34%;
     max-width: 170px;
     padding: 5px;
+    bottom: -16px;
   }
 
   .about__stamp {
@@ -4933,13 +4913,6 @@ button.contact-line:hover {
 
   .about__stamp > span {
     font-size: 17px;
-  }
-
-  .about__video-control {
-    top: 12px;
-    left: 12px;
-    width: 32px;
-    height: 32px;
   }
 
   .about__image-index {
@@ -6018,9 +5991,14 @@ button.contact-line:hover {
 }
 
 @media (min-width: 1025px) {
+  .about__grid {
+    grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
+    gap: clamp(44px, 4.5vw, 72px);
+  }
+
   .about__media-lockup {
-    width: 85%;
-    margin-inline: auto;
+    width: 100%;
+    margin-inline: 0;
   }
 
   .about__image-frame {
@@ -6029,6 +6007,10 @@ button.contact-line:hover {
 
   .about__visual {
     padding-bottom: 53px;
+  }
+
+  .about__content {
+    padding-top: 0;
   }
 
   .about__stamp {

@@ -44,7 +44,7 @@ To replace the film, encode a new H.264 MP4 with `+faststart`, keep audio remove
 
 ## About film
 
-The About section uses a second client-supplied time-lapse showing the site progress from an empty plot to the completed THANVI home. It plays muted on a loop only while visible, pauses off-screen, respects reduced-motion preferences, and includes a play/pause control.
+The About section uses a second client-supplied time-lapse showing the site progress from an empty plot to the completed THANVI home. It plays muted on a loop only while visible, pauses off-screen, and respects reduced-motion preferences.
 
 Files:
 
@@ -116,7 +116,7 @@ The hero construction time-lapse and About transformation film were supplied by 
 
 ## QA
 
-`scripts/qa-video.mjs` verifies desktop scroll-driven video seeking and reverse scrubbing. `scripts/qa-mobile-loop.mjs` verifies mobile autoplay, looping, off-screen pausing, and resume-on-return. `scripts/qa-about-video.mjs` verifies the About film autoplay, pause/play control, looping, and off-screen pausing. `scripts/qa2.mjs` contains the broader Playwright interaction checks for navigation, filters, the project modal, the mobile menu, and the contact form. Screenshots are captured into `/qa`.
+`scripts/qa-video.mjs` verifies desktop scroll-driven video seeking and reverse scrubbing. `scripts/qa-mobile-loop.mjs` verifies mobile autoplay, looping, off-screen pausing, and resume-on-return. `scripts/qa-about-video.mjs` verifies the About film autoplay, off-screen pausing, and the four/two/one-column value layout. `scripts/qa2.mjs` contains the broader Playwright interaction checks for navigation, filters, the project modal, the mobile menu, and the contact form. Screenshots are captured into `/qa`.
 
 ## Accessibility notes
 
@@ -125,7 +125,7 @@ The hero construction time-lapse and About transformation film were supplied by 
 - The project modal traps no focus, but supports Escape and overlay dismissal; add a full focus trap if your compliance requirements demand it.
 - The contact form uses associated labels, `aria-invalid`, and inline error descriptions.
 - The hero film is muted, plays inline, and loops automatically on touch-first devices. Desktop uses scroll-scrubbing. Reduced-motion preferences disable the intro, pinning, autoplay, and film scrubbing, leaving the poster frame.
-- The About film is muted, plays only while visible, includes a play/pause control, and does not autoplay for reduced-motion users.
+- The About film is muted, plays only while visible, and does not autoplay for reduced-motion users.
 - Decorative media and 3D canvases are hidden from assistive technology.
 
 # thanvi-builders

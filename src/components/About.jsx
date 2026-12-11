@@ -1,14 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, Pause, Play } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Eyebrow, Picture, Reveal } from './Primitives';
 import { values } from '../data/site';
 
 export default function About() {
   const ref = useRef(null);
   const videoRef = useRef(null);
-  const userPaused = useRef(false);
-  const [isPlaying, setIsPlaying] = useState(false);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
@@ -24,7 +22,7 @@ export default function About() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !reduced && !userPaused.current) {
+        if (entry.isIntersecting && !reduced) {
           const promise = video.play();
           if (promise?.catch) promise.catch(() => {});
         } else {
@@ -40,20 +38,6 @@ export default function About() {
       video.pause();
     };
   }, []);
-
-  const toggleVideo = () => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    if (video.paused) {
-      userPaused.current = false;
-      const promise = video.play();
-      if (promise?.catch) promise.catch(() => {});
-    } else {
-      userPaused.current = true;
-      video.pause();
-    }
-  };
 
   return (
     <section className="section about" id="about" ref={ref}>
@@ -84,9 +68,7 @@ export default function About() {
                   loop
                   playsInline
                   disablePictureInPicture
-                  aria-label="THANVI construction time-lapse from site preparation to completed home"
-                  onPlay={() => setIsPlaying(true)}
-                  onPause={() => setIsPlaying(false)}
+                  aria-hidden="true"
                 >
                   <source src="/videos/about-process.mp4" type="video/mp4" />
                 </video>
@@ -94,18 +76,6 @@ export default function About() {
                   <i aria-hidden="true" />
                   FILM / LOOP
                 </span>
-                <button
-                  type="button"
-                  className="about__video-control"
-                  onClick={toggleVideo}
-                  aria-label={isPlaying ? 'Pause About video' : 'Play About video'}
-                >
-                  {isPlaying ? (
-                    <Pause size={13} strokeWidth={1.6} />
-                  ) : (
-                    <Play size={13} strokeWidth={1.6} />
-                  )}
-                </button>
               </motion.div>
 
               <motion.div className="about__inset" style={{ y: insetY }}>
@@ -157,20 +127,20 @@ export default function About() {
                 placed. The result is space with clarity, permanence, and a sense of purpose.
               </p>
             </Reveal>
-
-            <div className="about__values">
-              {values.map((value, index) => (
-                <Reveal className="about__value" key={value.number} delay={0.08 + index * 0.06}>
-                  <div className="about__value-top">
-                    <span className="about__value-number">{value.number}</span>
-                    <ArrowUpRight size={14} strokeWidth={1.3} />
-                  </div>
-                  <h3>{value.title}</h3>
-                  <p>{value.body}</p>
-                </Reveal>
-              ))}
-            </div>
           </div>
+        </div>
+
+        <div className="about__values">
+          {values.map((value, index) => (
+            <Reveal className="about__value" key={value.number} delay={0.08 + index * 0.06}>
+              <div className="about__value-top">
+                <span className="about__value-number">{value.number}</span>
+                <ArrowUpRight size={14} strokeWidth={1.3} />
+              </div>
+              <h3>{value.title}</h3>
+              <p>{value.body}</p>
+            </Reveal>
+          ))}
         </div>
 
         <Reveal className="about__philosophy">
