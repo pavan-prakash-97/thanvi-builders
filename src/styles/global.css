@@ -6019,23 +6019,23 @@ button.contact-line:hover {
 
 @media (min-width: 1025px) {
   .about__media-lockup {
-    width: 75%;
+    width: 85%;
     margin-inline: auto;
   }
 
   .about__image-frame {
-    height: clamp(360px, 43.5vw, 570px);
+    height: clamp(408px, 49.3vw, 646px);
   }
 
   .about__visual {
-    padding-bottom: 48px;
+    padding-bottom: 53px;
   }
 
   .about__stamp {
-    top: -34px;
-    right: -12px;
-    width: 82px;
-    height: 82px;
+    top: -38px;
+    right: -15px;
+    width: 90px;
+    height: 90px;
   }
 }
 
