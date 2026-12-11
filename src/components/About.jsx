@@ -73,64 +73,66 @@ export default function About() {
 
         <div className="about__grid">
           <div className="about__visual">
-            <motion.div className="about__image-frame" style={{ y: imageY }}>
-              <video
-                ref={videoRef}
-                className="about__video"
-                poster="/videos/about-process-poster.webp"
-                preload="metadata"
-                muted
-                loop
-                playsInline
-                disablePictureInPicture
-                aria-label="THANVI construction time-lapse from site preparation to completed home"
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-              >
-                <source src="/videos/about-process.mp4" type="video/mp4" />
-              </video>
-              <span className="about__image-index">
-                <i aria-hidden="true" />
-                FILM / LOOP
-              </span>
-              <button
-                type="button"
-                className="about__video-control"
-                onClick={toggleVideo}
-                aria-label={isPlaying ? 'Pause About video' : 'Play About video'}
-              >
-                {isPlaying ? (
-                  <Pause size={13} strokeWidth={1.6} />
-                ) : (
-                  <Play size={13} strokeWidth={1.6} />
-                )}
-              </button>
-            </motion.div>
+            <div className="about__media-lockup">
+              <motion.div className="about__image-frame" style={{ y: imageY }}>
+                <video
+                  ref={videoRef}
+                  className="about__video"
+                  poster="/videos/about-process-poster.webp"
+                  preload="metadata"
+                  muted
+                  loop
+                  playsInline
+                  disablePictureInPicture
+                  aria-label="THANVI construction time-lapse from site preparation to completed home"
+                  onPlay={() => setIsPlaying(true)}
+                  onPause={() => setIsPlaying(false)}
+                >
+                  <source src="/videos/about-process.mp4" type="video/mp4" />
+                </video>
+                <span className="about__image-index">
+                  <i aria-hidden="true" />
+                  FILM / LOOP
+                </span>
+                <button
+                  type="button"
+                  className="about__video-control"
+                  onClick={toggleVideo}
+                  aria-label={isPlaying ? 'Pause About video' : 'Play About video'}
+                >
+                  {isPlaying ? (
+                    <Pause size={13} strokeWidth={1.6} />
+                  ) : (
+                    <Play size={13} strokeWidth={1.6} />
+                  )}
+                </button>
+              </motion.div>
 
-            <motion.div className="about__inset" style={{ y: insetY }}>
-              <Picture
-                name="detail-concrete"
-                alt="Abstract architectural detail of a concrete and glass facade"
-                sizes="(max-width: 900px) 44vw, 18vw"
-              />
-              <span>MATERIAL STUDY / CONCRETE</span>
-            </motion.div>
+              <motion.div className="about__inset" style={{ y: insetY }}>
+                <Picture
+                  name="detail-concrete"
+                  alt="Abstract architectural detail of a concrete and glass facade"
+                  sizes="(max-width: 900px) 44vw, 18vw"
+                />
+                <span>MATERIAL STUDY / CONCRETE</span>
+              </motion.div>
 
-            <div className="about__stamp" aria-hidden="true">
-              <svg viewBox="0 0 110 110">
-                <defs>
-                  <path
-                    id="stamp-circle"
-                    d="M 55,55 m -40,0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0"
-                  />
-                </defs>
-                <text>
-                  <textPath href="#stamp-circle">
-                    THANVI · BUILT WITH INTENT · BUILT TO LAST ·
-                  </textPath>
-                </text>
-              </svg>
-              <span>TB</span>
+              <div className="about__stamp" aria-hidden="true">
+                <svg viewBox="0 0 110 110">
+                  <defs>
+                    <path
+                      id="stamp-circle"
+                      d="M 55,55 m -40,0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0"
+                    />
+                  </defs>
+                  <text>
+                    <textPath href="#stamp-circle">
+                      THANVI · BUILT WITH INTENT · BUILT TO LAST ·
+                    </textPath>
+                  </text>
+                </svg>
+                <span>TB</span>
+              </div>
             </div>
           </div>
 
