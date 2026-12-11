@@ -1,17 +1,59 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Eyebrow, Picture, Reveal } from './Primitives';
 import { values } from '../data/site';
 
 export default function About() {
   const ref = useRef(null);
+  const videoRef = useRef(null);
+  const userPaused = useRef(false);
+  const [isPlaying, setIsPlaying] = useState(false);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
   });
   const imageY = useTransform(scrollYProgress, [0, 1], ['-5%', '7%']);
   const insetY = useTransform(scrollYProgress, [0, 1], ['8%', '-8%']);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !reduced && !userPaused.current) {
+          const promise = video.play();
+          if (promise?.catch) promise.catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.pause();
+    };
+  }, []);
+
+  const toggleVideo = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (video.paused) {
+      userPaused.current = false;
+      const promise = video.play();
+      if (promise?.catch) promise.catch(() => {});
+    } else {
+      userPaused.current = true;
+      video.pause();
+    }
+  };
 
   return (
     <section className="section about" id="about" ref={ref}>
@@ -32,12 +74,37 @@ export default function About() {
         <div className="about__grid">
           <div className="about__visual">
             <motion.div className="about__image-frame" style={{ y: imageY }}>
-              <Picture
-                name="about-construction"
-                alt="Construction team reviewing the progress of a concrete structure"
-                sizes="(max-width: 900px) 90vw, 46vw"
-              />
-              <span className="about__image-index">FIG. 01</span>
+              <video
+                ref={videoRef}
+                className="about__video"
+                poster="/videos/about-process-poster.webp"
+                preload="metadata"
+                muted
+                loop
+                playsInline
+                disablePictureInPicture
+                aria-label="THANVI construction time-lapse from site preparation to completed home"
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+              >
+                <source src="/videos/about-process.mp4" type="video/mp4" />
+              </video>
+              <span className="about__image-index">
+                <i aria-hidden="true" />
+                FILM / LOOP
+              </span>
+              <button
+                type="button"
+                className="about__video-control"
+                onClick={toggleVideo}
+                aria-label={isPlaying ? 'Pause About video' : 'Play About video'}
+              >
+                {isPlaying ? (
+                  <Pause size={13} strokeWidth={1.6} />
+                ) : (
+                  <Play size={13} strokeWidth={1.6} />
+                )}
+              </button>
             </motion.div>
 
             <motion.div className="about__inset" style={{ y: insetY }}>

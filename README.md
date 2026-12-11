@@ -42,6 +42,15 @@ Files:
 
 To replace the film, encode a new H.264 MP4 with `+faststart`, keep audio removed, and update the two paths in `src/components/Hero.jsx`. Keep the clip near 24 seconds or adjust the hero track height in `.hero-track`. A server that supports range requests (as `scripts/serve-dist.mjs` does) is important for smooth seeking.
 
+## About film
+
+The About section uses a second client-supplied time-lapse showing the site progress from an empty plot to the completed THANVI home. It plays muted on a loop only while visible, pauses off-screen, respects reduced-motion preferences, and includes a play/pause control.
+
+Files:
+
+- `public/videos/about-process.mp4` — optimized 1344×768, 24 fps, 3.7 MB
+- `public/videos/about-process-poster.webp` — completed-home poster frame
+
 ## Brand logo
 
 The supplied logo artwork is used in two transparent, colour-corrected variants:
@@ -103,11 +112,11 @@ Photography is sourced from [Unsplash](https://unsplash.com) and [Pexels](https:
 - Quality Inspection — Pexels photo `7937762` by Pavel Danilyuk.
 - Project Handover — Pexels photo `7579199` by Kindel Media.
 
-The hero construction time-lapse was supplied by the client. Replace all stock imagery and film with original THANVI project material before a real launch.
+The hero construction time-lapse and About transformation film were supplied by the client. Replace all stock imagery and client-supplied film with original verified THANVI project material before a real launch.
 
 ## QA
 
-`scripts/qa-video.mjs` verifies desktop scroll-driven video seeking and reverse scrubbing. `scripts/qa-mobile-loop.mjs` verifies mobile autoplay, looping, off-screen pausing, and resume-on-return. `scripts/qa2.mjs` contains the broader Playwright interaction checks for navigation, filters, the project modal, the mobile menu, and the contact form. Screenshots are captured into `/qa`.
+`scripts/qa-video.mjs` verifies desktop scroll-driven video seeking and reverse scrubbing. `scripts/qa-mobile-loop.mjs` verifies mobile autoplay, looping, off-screen pausing, and resume-on-return. `scripts/qa-about-video.mjs` verifies the About film autoplay, pause/play control, looping, and off-screen pausing. `scripts/qa2.mjs` contains the broader Playwright interaction checks for navigation, filters, the project modal, the mobile menu, and the contact form. Screenshots are captured into `/qa`.
 
 ## Accessibility notes
 
@@ -116,6 +125,7 @@ The hero construction time-lapse was supplied by the client. Replace all stock i
 - The project modal traps no focus, but supports Escape and overlay dismissal; add a full focus trap if your compliance requirements demand it.
 - The contact form uses associated labels, `aria-invalid`, and inline error descriptions.
 - The hero film is muted, plays inline, and loops automatically on touch-first devices. Desktop uses scroll-scrubbing. Reduced-motion preferences disable the intro, pinning, autoplay, and film scrubbing, leaving the poster frame.
+- The About film is muted, plays only while visible, includes a play/pause control, and does not autoplay for reduced-motion users.
 - Decorative media and 3D canvases are hidden from assistive technology.
 
 # thanvi-builders
