@@ -1,0 +1,11 @@
+node_modules/
+dist/
+qa/
+.tmp/
+.tools/
+.pnpm-store/
+assets-source/
+.env
+.env.local
+.DS_Store
+*.log
