@@ -50,11 +50,17 @@ Files:
 
 - `public/videos/about-process.mp4` — optimized 1344×768, 24 fps, 3.7 MB
 - `public/videos/about-process-poster.webp` — completed-home poster frame
-- `public/images/material-before-*.webp` and `material-after-*.webp` — responsive stills used by the Material Integrity before/after slider
 
 ## Material Integrity slider
 
-The Why Choose Us section includes a draggable before/after comparison built from two stills of the client-supplied THANVI film: the unfinished façade and the completed home. It supports pointer dragging, touch, and keyboard arrow keys. Drag operations are confined to the comparison with `touch-action: pan-y`, so vertical page scrolling continues to work on mobile.
+The Why Choose Us section includes a draggable before/after comparison using the supplied construction and completed-house stills. It supports pointer dragging, touch, and keyboard arrow keys. Drag operations are confined to the comparison with `touch-action: pan-y`, so vertical page scrolling continues to work on mobile.
+
+Files:
+
+- `public/images/material-house-before-*.webp` — construction-stage still
+- `public/images/material-house-after-*.webp` — completed-house still
+
+The current completed-house placeholder contains a stock watermark. Replace both stills with licensed THANVI project photography before launch.
 
 ## Brand logo
 
@@ -117,7 +123,7 @@ Photography is sourced from [Unsplash](https://unsplash.com) and [Pexels](https:
 - Quality Inspection — Pexels photo `7937762` by Pavel Danilyuk.
 - Project Handover — Pexels photo `7579199` by Kindel Media.
 
-The hero construction time-lapse and About transformation film were supplied by the client. Replace all stock imagery and client-supplied film with original verified THANVI project material before a real launch.
+The hero construction time-lapse and About transformation film were supplied by the client. The Material Integrity before/after stills were supplied as placeholders; the completed image currently contains a stock watermark. Replace all stock imagery and client-supplied film with original verified THANVI project material before a real launch.
 
 ## QA
 
