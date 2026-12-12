@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { Eyebrow, Picture, Reveal } from './Primitives';
+import { Eyebrow, Reveal } from './Primitives';
 import { values } from '../data/site';
 
 export default function About() {
@@ -79,12 +79,15 @@ export default function About() {
               </motion.div>
 
               <motion.div className="about__inset" style={{ y: insetY }}>
-                <Picture
-                  name="detail-concrete"
-                  alt="Abstract architectural detail of a concrete and glass facade"
+                <img
+                  src="/images/about-vframe-detail-900.webp"
+                  srcSet="/images/about-vframe-detail-480.webp 480w, /images/about-vframe-detail-900.webp 900w"
                   sizes="(max-width: 900px) 44vw, 18vw"
+                  alt="Detail of the V-frame entrance and illuminated timber doors of the completed THANVI home"
+                  loading="lazy"
+                  decoding="async"
                 />
-                <span>MATERIAL STUDY / CONCRETE</span>
+                <span>MATERIAL STUDY / V-FRAME</span>
               </motion.div>
 
               <div className="about__stamp" aria-hidden="true">

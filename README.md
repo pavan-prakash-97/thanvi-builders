@@ -54,6 +54,7 @@ Files:
 
 - `public/videos/about-process.mp4` — optimized 1344×768, 24 fps, 3.7 MB
 - `public/videos/about-process-poster.webp` — completed-home poster frame
+- `public/images/about-vframe-detail-*.webp` — V-frame material-study inset matched to the completed home in the film
 
 ## Material Integrity slider
 
