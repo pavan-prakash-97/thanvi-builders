@@ -31,6 +31,10 @@ pnpm start
 
 The site is configured to use a hoisted `node_modules` layout because the build environment used for QA does not allow package-manager symlinks. This is configured in `pnpm-workspace.yaml` and has no effect on the deployed output.
 
+## New Vision alternate design
+
+The alternate design is available at `/?view=redesign`. It is a separate, namespaced dark editorial page with its own styles in `src/styles/redesign.css` and shares the services, values, projects, and contact data from `src/data/site.js`. It includes dedicated About Us, Services, Projects, and Contact sections, plus the existing hero and approach content. The original design remains available at `/`, and the Original / New switch in the navigation moves between them.
+
 ## Hero film
 
 The hero uses a muted 24-second construction time-lapse. On desktop it is pinned for a two-screen scroll track and scrubbed by scroll position. On mobile and touch-first devices it plays automatically as a muted looping video; the hero collapses to one screen and the progress/timecode follow playback. The film progress bar and timecode are reflected in the hero UI.
@@ -127,7 +131,7 @@ The hero construction time-lapse and About transformation film were supplied by 
 
 ## QA
 
-`scripts/qa-video.mjs` verifies desktop scroll-driven video seeking and reverse scrubbing. `scripts/qa-mobile-loop.mjs` verifies mobile autoplay, looping, off-screen pausing, and resume-on-return. `scripts/qa-about-video.mjs` verifies the About film autoplay, off-screen pausing, and the four/two/one-column value layout. `scripts/qa-projects-grid.mjs` verifies the project mosaic at desktop, tablet, and mobile widths. `scripts/qa-material-slider.mjs` verifies the Material Integrity slider’s pointer, keyboard, and mobile behavior. `scripts/qa2.mjs` contains the broader Playwright interaction checks for navigation, filters, the project modal, the mobile menu, and the contact form. Screenshots are captured into `/qa`.
+`scripts/qa-video.mjs` verifies desktop scroll-driven video seeking and reverse scrubbing. `scripts/qa-mobile-loop.mjs` verifies mobile autoplay, looping, off-screen pausing, and resume-on-return. `scripts/qa-about-video.mjs` verifies the About film autoplay, off-screen pausing, and the four/two/one-column value layout. `scripts/qa-projects-grid.mjs` verifies the project mosaic at desktop, tablet, and mobile widths. `scripts/qa-material-slider.mjs` verifies the Material Integrity slider’s pointer, keyboard, and mobile behavior. `scripts/qa-redesign-blocks.mjs` verifies the New Vision About, Services, Projects, and Contact sections and navigation anchors. `scripts/qa2.mjs` contains the broader Playwright interaction checks for navigation, filters, the project modal, the mobile menu, and the contact form. Screenshots are captured into `/qa`.
 
 ## Accessibility notes
 

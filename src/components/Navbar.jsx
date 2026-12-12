@@ -92,6 +92,21 @@ export default function Navbar() {
           </nav>
 
           <div className="nav__actions">
+            <div className="nav__design-switch" role="group" aria-label="Choose design version">
+              <span className="nav__design-option is-active" aria-current="page">
+                Original
+              </span>
+              <a
+                className="nav__design-option"
+                href="/?view=redesign"
+                target="_blank"
+                rel="noreferrer"
+                title="Open the new design in a new tab"
+              >
+                New
+                <ArrowUpRight size={9} strokeWidth={1.5} />
+              </a>
+            </div>
             <button
               type="button"
               className={`nav__burger ${open ? 'is-open' : ''}`}
@@ -141,6 +156,22 @@ export default function Navbar() {
                     <ArrowUpRight size={22} strokeWidth={1} />
                   </motion.a>
                 ))}
+                <motion.a
+                  href="/?view=redesign"
+                  target="_blank"
+                  rel="noreferrer"
+                  initial={reduce ? false : { y: 50, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{
+                    delay: 0.15 + navLinks.length * 0.055,
+                    duration: 0.7,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <span className="menu__num">0{navLinks.length + 1}</span>
+                  <span>New Vision</span>
+                  <ArrowUpRight size={22} strokeWidth={1} />
+                </motion.a>
               </nav>
               <div className="menu__footer">
                 <div>

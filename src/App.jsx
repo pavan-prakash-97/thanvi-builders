@@ -11,6 +11,7 @@ import Process from './components/Process';
 import CTA from './components/CTA';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import RedesignPage from './components/RedesignPage';
 import { Cursor, ScrollProgress } from './components/Chrome';
 import { initSmoothScroll } from './lib/scroll';
 
@@ -24,7 +25,7 @@ function getInitialIntroState() {
   return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-export default function App() {
+function OriginalSite() {
   const [showIntro, setShowIntro] = useState(getInitialIntroState);
   const [introDone, setIntroDone] = useState(() => !getInitialIntroState());
 
@@ -77,4 +78,12 @@ export default function App() {
       <Footer />
     </>
   );
+}
+
+export default function App() {
+  const isRedesign =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('view') === 'redesign';
+
+  return isRedesign ? <RedesignPage /> : <OriginalSite />;
 }
