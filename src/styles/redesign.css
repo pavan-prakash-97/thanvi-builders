@@ -803,10 +803,15 @@ a.rd-switch__option:hover {
   scroll-margin-top: 92px;
 }
 
+.rd-project__feature {
+  position: relative;
+}
+
 .rd-project__media {
   position: relative;
   overflow: hidden;
   aspect-ratio: 3 / 1.02;
+  border-radius: 22px;
   background: #0b0b0b;
 }
 
@@ -816,8 +821,8 @@ a.rd-switch__option:hover {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(5, 5, 5, 0.12), transparent 24%),
-    linear-gradient(0deg, rgba(5, 5, 5, 0.2), transparent 28%);
+    radial-gradient(ellipse at 50% 38%, rgba(5, 5, 5, 0.04), rgba(5, 5, 5, 0.3) 72%, rgba(5, 5, 5, 0.7) 100%),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.5) 0%, rgba(5, 5, 5, 0.14) 28%, rgba(5, 5, 5, 0.42) 68%, rgba(5, 5, 5, 0.92) 100%);
 }
 
 .rd-project__media img {
@@ -825,14 +830,14 @@ a.rd-switch__option:hover {
   height: 100%;
   object-fit: cover;
   object-position: center 58%;
-  filter: saturate(0.74) contrast(1.02) brightness(0.88);
+  filter: saturate(0.64) contrast(1.03) brightness(0.78);
   transform: scale(1.005);
   transition: transform 1.4s var(--rd-ease), filter 0.8s ease;
 }
 
 .rd-project__media:hover img {
   transform: scale(1.028);
-  filter: saturate(0.86) contrast(1.01) brightness(0.94);
+  filter: saturate(0.78) contrast(1.01) brightness(0.86);
 }
 
 .rd-project__tag,
@@ -861,22 +866,62 @@ a.rd-switch__option:hover {
 }
 
 .rd-stats {
+  position: absolute;
+  left: clamp(16px, 2vw, 28px);
+  right: clamp(16px, 2vw, 28px);
+  bottom: clamp(16px, 2vw, 28px);
+  z-index: 3;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 20px;
+  margin-top: 0;
 }
 
 .rd-stat {
-  min-height: 92px;
+  position: relative;
+  min-height: 104px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-  border: 1px solid rgba(244, 242, 236, 0.22);
-  border-radius: 18px;
-  background: linear-gradient(180deg, rgba(244, 242, 236, 0.012), rgba(244, 242, 236, 0.028));
+  overflow: hidden;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.27);
+  border-radius: 26px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.055) 38%, rgba(10, 10, 9, 0.18) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 42px rgba(0, 0, 0, 0.36);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+}
+
+.rd-stat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 52%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+  opacity: 0.6;
+}
+
+.rd-stat::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 30% 0%, rgba(255, 255, 255, 0.17), transparent 58%);
+}
+
+.rd-stat > * {
+  position: relative;
+  z-index: 1;
 }
 
 .rd-stat__value {
@@ -1364,6 +1409,18 @@ a.rd-switch__option:hover {
     object-position: center 56%;
   }
 
+  .rd-stats {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .rd-stat {
+    min-height: 96px;
+    border-radius: 22px;
+  }
+
   .rd-project__tag {
     top: 13px;
     left: 13px;
@@ -1384,7 +1441,7 @@ a.rd-switch__option:hover {
 
   .rd-stat {
     min-height: 88px;
-    border-radius: 14px;
+    border-radius: 18px;
   }
 
   .rd-stat__value {
@@ -2017,6 +2074,18 @@ a.rd-switch__option:hover {
 
   .rd-services__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rd-stats {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .rd-stat {
+    min-height: 96px;
+    border-radius: 22px;
   }
 
   .rd-work__head {

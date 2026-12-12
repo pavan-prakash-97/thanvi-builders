@@ -344,29 +344,31 @@ export default function RedesignPage() {
           </div>
 
           <div className="rd-wrap rd-wrap--wide">
-            <RedesignReveal className="rd-project__media">
-              <img
-                src="/images/project-residence-1600.webp"
-                srcSet="/images/project-residence-480.webp 480w, /images/project-residence-900.webp 900w, /images/project-residence-1600.webp 1600w"
-                sizes="(max-width: 760px) 100vw, 94vw"
-                alt="Contemporary Bengaluru residence with a dark timber and glass façade that opens to a garden at dusk"
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="rd-project__tag">FEATURED / CONCEPT</span>
-              <span className="rd-project__index">CS—01</span>
-            </RedesignReveal>
+            <div className="rd-project__feature">
+              <RedesignReveal className="rd-project__media">
+                <img
+                  src="/images/project-residence-1600.webp"
+                  srcSet="/images/project-residence-480.webp 480w, /images/project-residence-900.webp 900w, /images/project-residence-1600.webp 1600w"
+                  sizes="(max-width: 760px) 100vw, 94vw"
+                  alt="Contemporary Bengaluru residence with a dark timber and glass façade that opens to a garden at dusk"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="rd-project__tag">FEATURED / CONCEPT</span>
+                <span className="rd-project__index">CS—01</span>
+              </RedesignReveal>
 
-            <div className="rd-stats" aria-label="Concept residence dimensions">
-              {stats.map((stat, index) => (
-                <RedesignReveal className="rd-stat" delay={index * 80} key={stat.label}>
-                  <span className="rd-stat__value">
-                    {stat.value}
-                    {stat.suffix && <small>{stat.suffix}</small>}
-                  </span>
-                  <span className="rd-stat__label">{stat.label}</span>
-                </RedesignReveal>
-              ))}
+              <div className="rd-stats" aria-label="Concept residence dimensions">
+                {stats.map((stat, index) => (
+                  <RedesignReveal className="rd-stat" delay={index * 80} key={stat.label}>
+                    <span className="rd-stat__value">
+                      {stat.value}
+                      {stat.suffix && <small>{stat.suffix}</small>}
+                    </span>
+                    <span className="rd-stat__label">{stat.label}</span>
+                  </RedesignReveal>
+                ))}
+              </div>
             </div>
             <p className="rd-stats__note">Concept metrics are indicative and shown for demonstration only.</p>
 
