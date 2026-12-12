@@ -2702,7 +2702,7 @@ ul {
   position: relative;
   isolation: isolate;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border: 1px solid rgba(243, 242, 237, 0.16);
   background: var(--charcoal);
@@ -2852,7 +2852,7 @@ ul {
   position: relative;
   right: auto;
   bottom: auto;
-  width: 100%;
+  width: min(100%, 540px);
   margin-top: 24px;
 }
 
@@ -5292,10 +5292,6 @@ button.contact-line:hover {
   }
 
   .why__image > img {
-    aspect-ratio: 4 / 3;
-  }
-
-  .why__image--compare .compare {
     aspect-ratio: 4 / 3;
   }
 
