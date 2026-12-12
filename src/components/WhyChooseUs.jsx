@@ -65,9 +65,9 @@ export default function WhyChooseUs() {
             <Reveal className="why__image why__image--compare" delay={0.16}>
               <BeforeAfter
                 before="/images/material-house-before-640.webp"
-                after="/images/material-house-after-640.webp"
+                after="/images/material-house-after-twilight-640.webp"
                 beforeSrcSet="/images/material-house-before-640.webp 640w, /images/material-house-before-1200.webp 1200w"
-                afterSrcSet="/images/material-house-after-640.webp 640w, /images/material-house-after-1200.webp 1200w"
+                afterSrcSet="/images/material-house-after-twilight-640.webp 640w, /images/material-house-after-twilight-1200.webp 1200w"
                 label="Material integrity: modern house under construction compared with the completed home"
               />
               <div className="why__image-caption why__image-caption--compare">
