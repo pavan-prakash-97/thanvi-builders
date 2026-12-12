@@ -92,14 +92,6 @@ export default function Navbar() {
           </nav>
 
           <div className="nav__actions">
-            <a
-              className="nav__cta"
-              href="#contact"
-              onClick={(event) => go(event, '#contact')}
-            >
-              <span>Start a project</span>
-              <ArrowUpRight size={15} strokeWidth={1.4} />
-            </a>
             <button
               type="button"
               className={`nav__burger ${open ? 'is-open' : ''}`}
