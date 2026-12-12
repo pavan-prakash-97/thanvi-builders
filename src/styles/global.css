@@ -2686,6 +2686,7 @@ ul {
 }
 
 .why__image--compare {
+  width: 100%;
   overflow: visible;
   background: transparent;
 }
@@ -2841,6 +2842,18 @@ ul {
   border: 1px solid rgba(243, 242, 237, 0.12);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
+}
+
+.why__right {
+  min-width: 0;
+}
+
+.why__right .why__quote {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  width: 100%;
+  margin-top: 24px;
 }
 
 .why__quote-mark {

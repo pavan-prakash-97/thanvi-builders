@@ -57,8 +57,8 @@ The Why Choose Us section includes a draggable before/after comparison using the
 
 Files:
 
-- `public/images/material-house-before-*.webp` — construction-stage still
-- `public/images/material-house-after-twilight-*.webp` — completed twilight still
+- `public/images/material-house-before-enhanced-*.webp` — construction-stage still
+- `public/images/material-house-after-enhanced-*.webp` — completed twilight still
 
 Replace both placeholder stills with licensed THANVI project photography before launch.
 

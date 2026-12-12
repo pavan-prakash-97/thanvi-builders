@@ -42,12 +42,18 @@ await scrollToCompare(desktop.page);
 const initial = await desktop.page.evaluate(() => {
   const compare = document.querySelector('.compare');
   const rect = compare.getBoundingClientRect();
+  const quote = document.querySelector('.why__quote').getBoundingClientRect();
+  const items = [...document.querySelectorAll('.why-item')];
+  const lastItem = items.at(-1).getBoundingClientRect();
   return {
     role: compare.getAttribute('role'),
     now: compare.getAttribute('aria-valuenow'),
     valueText: compare.getAttribute('aria-valuetext'),
     width: Math.round(rect.width),
     height: Math.round(rect.height),
+    quoteBelowLastStrength: quote.top >= lastItem.bottom,
+    quoteTop: Math.round(quote.top),
+    lastStrengthBottom: Math.round(lastItem.bottom),
     beforeSrc: document.querySelector('.compare__before').currentSrc,
     afterSrc: document.querySelector('.compare__after img').currentSrc,
     overflow: document.documentElement.scrollWidth > window.innerWidth,

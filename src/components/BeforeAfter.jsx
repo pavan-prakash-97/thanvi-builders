@@ -81,7 +81,7 @@ export default function BeforeAfter({
         className="compare__image compare__before"
         src={before}
         srcSet={beforeSrcSet}
-        sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 30vw"
+        sizes="(max-width: 760px) 100vw, 45vw"
         alt=""
         loading="lazy"
         decoding="async"
@@ -96,7 +96,7 @@ export default function BeforeAfter({
           className="compare__image"
           src={after}
           srcSet={afterSrcSet}
-          sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 30vw"
+          sizes="(max-width: 760px) 100vw, 45vw"
           alt=""
           loading="lazy"
           decoding="async"

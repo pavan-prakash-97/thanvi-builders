@@ -64,10 +64,10 @@ export default function WhyChooseUs() {
 
             <Reveal className="why__image why__image--compare" delay={0.16}>
               <BeforeAfter
-                before="/images/material-house-before-640.webp"
-                after="/images/material-house-after-twilight-640.webp"
-                beforeSrcSet="/images/material-house-before-640.webp 640w, /images/material-house-before-1200.webp 1200w"
-                afterSrcSet="/images/material-house-after-twilight-640.webp 640w, /images/material-house-after-twilight-1200.webp 1200w"
+                before="/images/material-house-before-enhanced-640.webp"
+                after="/images/material-house-after-enhanced-640.webp"
+                beforeSrcSet="/images/material-house-before-enhanced-640.webp 640w, /images/material-house-before-enhanced-1200.webp 1200w, /images/material-house-before-enhanced-2000.webp 2000w"
+                afterSrcSet="/images/material-house-after-enhanced-640.webp 640w, /images/material-house-after-enhanced-1200.webp 1200w, /images/material-house-after-enhanced-2000.webp 2000w"
                 label="Material integrity: modern house under construction compared with the completed home"
               />
               <div className="why__image-caption why__image-caption--compare">
@@ -75,6 +75,27 @@ export default function WhyChooseUs() {
                 <span>FIG. 04 / BEFORE–AFTER</span>
               </div>
             </Reveal>
+          </div>
+
+          <div className="why__right">
+            <div className="why__list">
+              {whyUs.map((item, index) => {
+                const Icon = icons[item.icon] ?? ShieldCheck;
+                return (
+                  <Reveal className="why-item" key={item.number} delay={index * 0.045}>
+                    <span className="why-item__number">{item.number}</span>
+                    <span className="why-item__icon" aria-hidden="true">
+                      <Icon size={20} strokeWidth={1.25} />
+                    </span>
+                    <div className="why-item__body">
+                      <h3>{item.title}</h3>
+                      <p>{item.body}</p>
+                    </div>
+                    <span className="why-item__line" aria-hidden="true" />
+                  </Reveal>
+                );
+              })}
+            </div>
 
             <Reveal className="why__quote" delay={0.2}>
               <span className="why__quote-mark">“</span>
@@ -82,25 +103,6 @@ export default function WhyChooseUs() {
                 The strongest structures begin with the clearest <em>intent.</em>
               </p>
             </Reveal>
-          </div>
-
-          <div className="why__list">
-            {whyUs.map((item, index) => {
-              const Icon = icons[item.icon] ?? ShieldCheck;
-              return (
-                <Reveal className="why-item" key={item.number} delay={index * 0.045}>
-                  <span className="why-item__number">{item.number}</span>
-                  <span className="why-item__icon" aria-hidden="true">
-                    <Icon size={20} strokeWidth={1.25} />
-                  </span>
-                  <div className="why-item__body">
-                    <h3>{item.title}</h3>
-                    <p>{item.body}</p>
-                  </div>
-                  <span className="why-item__line" aria-hidden="true" />
-                </Reveal>
-              );
-            })}
           </div>
         </div>
 
