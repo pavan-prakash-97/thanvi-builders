@@ -7,6 +7,7 @@ import {
   Users,
 } from 'lucide-react';
 import { Counter, Eyebrow, Picture, Reveal } from './Primitives';
+import BeforeAfter from './BeforeAfter';
 import { metrics, whyUs } from '../data/site';
 
 const icons = {
@@ -61,15 +62,17 @@ export default function WhyChooseUs() {
               </p>
             </Reveal>
 
-            <Reveal className="why__image" delay={0.16}>
-              <Picture
-                name="hero-facade"
-                alt="Looking up through a monolithic commercial development"
-                sizes="(max-width: 900px) 90vw, 34vw"
+            <Reveal className="why__image why__image--compare" delay={0.16}>
+              <BeforeAfter
+                before="/images/material-before-640.webp"
+                after="/images/material-after-640.webp"
+                beforeSrcSet="/images/material-before-640.webp 640w, /images/material-before-1200.webp 1200w"
+                afterSrcSet="/images/material-after-640.webp 640w, /images/material-after-1200.webp 1200w"
+                label="Material integrity: THANVI home under construction compared with the completed home"
               />
-              <div className="why__image-caption">
+              <div className="why__image-caption why__image-caption--compare">
                 <span>MATERIAL INTEGRITY</span>
-                <span>FIG. 04</span>
+                <span>FIG. 04 / BEFORE–AFTER</span>
               </div>
             </Reveal>
 

@@ -50,6 +50,11 @@ Files:
 
 - `public/videos/about-process.mp4` — optimized 1344×768, 24 fps, 3.7 MB
 - `public/videos/about-process-poster.webp` — completed-home poster frame
+- `public/images/material-before-*.webp` and `material-after-*.webp` — responsive stills used by the Material Integrity before/after slider
+
+## Material Integrity slider
+
+The Why Choose Us section includes a draggable before/after comparison built from two stills of the client-supplied THANVI film: the unfinished façade and the completed home. It supports pointer dragging, touch, and keyboard arrow keys. Drag operations are confined to the comparison with `touch-action: pan-y`, so vertical page scrolling continues to work on mobile.
 
 ## Brand logo
 
@@ -116,7 +121,7 @@ The hero construction time-lapse and About transformation film were supplied by 
 
 ## QA
 
-`scripts/qa-video.mjs` verifies desktop scroll-driven video seeking and reverse scrubbing. `scripts/qa-mobile-loop.mjs` verifies mobile autoplay, looping, off-screen pausing, and resume-on-return. `scripts/qa-about-video.mjs` verifies the About film autoplay, off-screen pausing, and the four/two/one-column value layout. `scripts/qa-projects-grid.mjs` verifies the project mosaic at desktop, tablet, and mobile widths. `scripts/qa2.mjs` contains the broader Playwright interaction checks for navigation, filters, the project modal, the mobile menu, and the contact form. Screenshots are captured into `/qa`.
+`scripts/qa-video.mjs` verifies desktop scroll-driven video seeking and reverse scrubbing. `scripts/qa-mobile-loop.mjs` verifies mobile autoplay, looping, off-screen pausing, and resume-on-return. `scripts/qa-about-video.mjs` verifies the About film autoplay, off-screen pausing, and the four/two/one-column value layout. `scripts/qa-projects-grid.mjs` verifies the project mosaic at desktop, tablet, and mobile widths. `scripts/qa-material-slider.mjs` verifies the Material Integrity slider’s pointer, keyboard, and mobile behavior. `scripts/qa2.mjs` contains the broader Playwright interaction checks for navigation, filters, the project modal, the mobile menu, and the contact form. Screenshots are captured into `/qa`.
 
 ## Accessibility notes
 

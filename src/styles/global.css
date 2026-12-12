@@ -2660,7 +2660,7 @@ ul {
   background: var(--charcoal);
 }
 
-.why__image img {
+.why__image > img {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
@@ -2668,7 +2668,7 @@ ul {
   transition: transform 1s var(--ease-out);
 }
 
-.why__image:hover img {
+.why__image:hover > img {
   transform: scale(1.035);
 }
 
@@ -2683,6 +2683,152 @@ ul {
   color: rgba(243, 242, 237, 0.54);
   font-size: 6px;
   letter-spacing: 0.15em;
+}
+
+.why__image--compare {
+  overflow: visible;
+  background: transparent;
+}
+
+.why__image-caption--compare {
+  position: static;
+  margin-top: 10px;
+  padding: 0;
+  color: rgba(214, 213, 208, 0.46);
+}
+
+.compare {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid rgba(243, 242, 237, 0.16);
+  background: var(--charcoal);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.compare:focus-visible {
+  outline: 1px solid var(--bronze-light);
+  outline-offset: 4px;
+}
+
+.compare__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  filter: saturate(0.72) brightness(0.88) contrast(1.04);
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.compare__before {
+  filter: grayscale(0.58) brightness(0.8) contrast(1.08);
+}
+
+.compare__after {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.compare__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(11, 14, 13, 0.32), transparent 26%),
+    linear-gradient(0deg, rgba(11, 14, 13, 0.68), transparent 38%);
+}
+
+.compare__hint {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border: 1px solid rgba(243, 242, 237, 0.18);
+  border-radius: 100px;
+  background: rgba(11, 14, 13, 0.64);
+  color: rgba(243, 242, 237, 0.76);
+  font-size: 7px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.compare__label {
+  position: absolute;
+  bottom: 14px;
+  z-index: 3;
+  padding: 9px 11px;
+  border: 1px solid rgba(243, 242, 237, 0.22);
+  border-radius: 2px;
+  font-size: 8px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0.17em;
+  pointer-events: none;
+}
+
+.compare__label--before {
+  left: 14px;
+  background: rgba(14, 17, 16, 0.82);
+  color: var(--off-white);
+}
+
+.compare__label--after {
+  right: 14px;
+  border-color: rgba(255, 255, 255, 0.46);
+  background: var(--light-cement);
+  color: var(--charcoal);
+}
+
+.compare__divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 4;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.compare__handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 50%;
+  background: rgba(243, 242, 237, 0.96);
+  color: var(--charcoal);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 #fff;
+  transform: translate(-50%, -50%);
 }
 
 .why__quote {
@@ -5132,8 +5278,37 @@ button.contact-line:hover {
     margin-top: 30px;
   }
 
-  .why__image img {
+  .why__image > img {
     aspect-ratio: 4 / 3;
+  }
+
+  .why__image--compare .compare {
+    aspect-ratio: 4 / 3;
+  }
+
+  .compare__hint {
+    top: 10px;
+    padding: 6px 8px;
+    font-size: 6.5px;
+  }
+
+  .compare__label {
+    bottom: 11px;
+    padding: 7px 9px;
+    font-size: 7px;
+  }
+
+  .compare__label--before {
+    left: 11px;
+  }
+
+  .compare__label--after {
+    right: 11px;
+  }
+
+  .compare__handle {
+    width: 38px;
+    height: 38px;
   }
 
   .why__quote {
