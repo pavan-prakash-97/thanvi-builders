@@ -3636,7 +3636,7 @@ a.nav__design-option:hover {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   gap: clamp(36px, 5vw, 74px);
-  align-items: start;
+  align-items: stretch;
 }
 
 .contact__form-wrap {
@@ -4113,6 +4113,10 @@ button.contact-line:hover {
 
 .map-placeholder {
   position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-height: 210px;
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid rgba(41, 43, 42, 0.16);
   background: var(--light-cement);
@@ -4120,7 +4124,9 @@ button.contact-line:hover {
 
 .map-placeholder__canvas {
   position: relative;
-  height: 235px;
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
   overflow: hidden;
   background:
     radial-gradient(circle at 58% 48%, rgba(168, 140, 104, 0.16), transparent 24%),
