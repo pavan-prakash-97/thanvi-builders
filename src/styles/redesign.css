@@ -1680,19 +1680,52 @@ a.rd-switch__option:hover {
 }
 
 .rd-service {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  min-height: 244px;
+  min-height: 320px;
   flex-direction: column;
+  overflow: hidden;
   padding: 22px 22px 26px;
-  background: #070707;
+  background: #0b0b0b;
   transition: background 0.4s ease;
+}
+
+.rd-service__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.22) saturate(0.55) brightness(0.64) contrast(1.06);
+  transition:
+    transform 1.2s var(--rd-ease),
+    filter 0.7s ease;
+}
+
+.rd-service__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 5, 5, 0.7) 0%, rgba(5, 5, 5, 0.08) 36%, rgba(5, 5, 5, 0.66) 70%, rgba(5, 5, 5, 0.97) 100%),
+    linear-gradient(90deg, rgba(5, 5, 5, 0.28), transparent 62%);
 }
 
 .rd-service:hover {
   background: #0d0d0d;
 }
 
+.rd-service:hover .rd-service__image {
+  transform: scale(1.035);
+  filter: grayscale(0.1) saturate(0.72) brightness(0.78) contrast(1.04);
+}
+
 .rd-service__top {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1703,7 +1736,7 @@ a.rd-switch__option:hover {
 }
 
 .rd-service__top svg {
-  color: rgba(244, 242, 236, 0.35);
+  color: rgba(244, 242, 236, 0.62);
   transition:
     color 0.3s ease,
     transform 0.35s var(--rd-ease);
@@ -1715,9 +1748,11 @@ a.rd-switch__option:hover {
 }
 
 .rd-service h3 {
+  position: relative;
+  z-index: 1;
   max-width: 270px;
   margin-top: auto;
-  padding-top: 45px;
+  padding-top: 48px;
   font-size: 16px;
   font-weight: 600;
   line-height: 1.25;
@@ -1725,9 +1760,11 @@ a.rd-switch__option:hover {
 }
 
 .rd-service p {
+  position: relative;
+  z-index: 1;
   max-width: 270px;
   margin-top: 9px;
-  color: var(--rd-muted);
+  color: rgba(244, 242, 236, 0.62);
   font-size: 10.5px;
   line-height: 1.7;
 }
@@ -2004,7 +2041,7 @@ a.rd-switch__option:hover {
   }
 
   .rd-service {
-    min-height: 0;
+    min-height: 290px;
     padding: 20px 18px 24px;
   }
 

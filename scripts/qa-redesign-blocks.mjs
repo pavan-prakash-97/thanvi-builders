@@ -64,6 +64,9 @@ async function inspect(name, viewport, mobile = false) {
     navLinks: document.querySelectorAll('.rd-nav__links a').length,
     mobileLinks: document.querySelectorAll('.rd-menu nav a').length,
     services: document.querySelectorAll('.rd-service').length,
+    serviceImages: [...document.querySelectorAll('.rd-service__image')].filter(
+      (img) => img.complete && img.naturalWidth > 0,
+    ).length,
     projects: document.querySelectorAll('.rd-work-card').length,
     values: document.querySelectorAll('.rd-value').length,
   }));

@@ -314,6 +314,13 @@ export default function RedesignPage() {
             <div className="rd-services__grid">
               {services.map((service, index) => (
                 <RedesignReveal className="rd-service" delay={index * 55} key={service.number}>
+                  <Picture
+                    name={service.image}
+                    alt=""
+                    className="rd-service__image"
+                    sizes="(max-width: 700px) 100vw, (max-width: 900px) 50vw, 25vw"
+                  />
+                  <span className="rd-service__shade" aria-hidden="true" />
                   <div className="rd-service__top">
                     <span>{service.number}</span>
                     <ArrowUpRight size={14} strokeWidth={1.1} aria-hidden="true" />
