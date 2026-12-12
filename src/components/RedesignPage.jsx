@@ -216,33 +216,6 @@ export default function RedesignPage() {
           </div>
         </section>
 
-        <section className="rd-intro rd-section" id="rd-overview" aria-labelledby="rd-intro-title">
-          <div className="rd-wrap">
-            <RedesignReveal className="rd-intro__grid">
-              <div className="rd-intro__lead">
-                <p className="rd-overline">A Masterpiece by THANVI</p>
-                <h2 id="rd-intro-title">
-                  The Courtyard House | Designing a Sustainable Future
-                </h2>
-              </div>
-
-              <div className="rd-intro__copy">
-                <p>
-                  At THANVI BUILDERS &amp; DEVELOPERS, we believe that architecture plays a crucial
-                  role in shaping a better future. We are committed to creating spaces that are not
-                  only visually compelling, but environmentally considerate and built to endure.
-                </p>
-                <p>
-                  Whether residential, commercial, or public, we bring together creativity,
-                  technical expertise, and a single accountable team to deliver spaces that exceed
-                  expectations.
-                </p>
-              </div>
-            </RedesignReveal>
-            <span className="rd-rule" aria-hidden="true" />
-          </div>
-        </section>
-
         <section className="rd-about rd-section" id="rd-about" aria-labelledby="rd-about-title">
           <div className="rd-wrap">
             <RedesignSectionHead
@@ -277,6 +250,19 @@ export default function RedesignPage() {
                   </p>
                 </RedesignReveal>
 
+                <RedesignReveal className="rd-about__body" delay={60}>
+                  <p>
+                    At THANVI BUILDERS &amp; DEVELOPERS, we believe architecture plays a crucial role
+                    in shaping a better future. We create spaces that are visually compelling,
+                    environmentally considerate, and built to endure.
+                  </p>
+                  <p>
+                    Whether residential, commercial, or public, we bring together creativity,
+                    technical expertise, and one accountable team from the first line drawn to the
+                    final detail placed.
+                  </p>
+                </RedesignReveal>
+
                 <div className="rd-values">
                   {values.map((value, index) => (
                     <RedesignReveal className="rd-value" delay={index * 70} key={value.number}>
@@ -286,6 +272,13 @@ export default function RedesignPage() {
                     </RedesignReveal>
                   ))}
                 </div>
+
+                <RedesignReveal className="rd-about__cta" delay={120}>
+                  <a className="rd-text-link" href="#rd-services">
+                    Explore our services
+                    <ArrowUpRight size={15} strokeWidth={1.2} aria-hidden="true" />
+                  </a>
+                </RedesignReveal>
               </div>
             </div>
           </div>
@@ -334,11 +327,23 @@ export default function RedesignPage() {
         </section>
 
         <section className="rd-project" id="rd-project" aria-labelledby="rd-project-title">
-          <div className="rd-wrap rd-wrap--wide">
-            <h2 className="rd-sr-only" id="rd-project-title">
-              The Courtyard House concept study
-            </h2>
+          <div className="rd-wrap">
+            <RedesignSectionHead
+              index="03"
+              label="Projects"
+              id="rd-project-title"
+              title={
+                <>
+                  Selected work.
+                  <br />
+                  Built to endure.
+                </>
+              }
+              body="A framework for the work ahead. Every study is a clearly labelled concept placeholder, ready to be replaced with verified THANVI project material."
+            />
+          </div>
 
+          <div className="rd-wrap rd-wrap--wide">
             <RedesignReveal className="rd-project__media">
               <img
                 src="/images/project-residence-1600.webp"
@@ -366,18 +371,9 @@ export default function RedesignPage() {
             <p className="rd-stats__note">Concept metrics are indicative and shown for demonstration only.</p>
 
             <div className="rd-work">
-              <div className="rd-work__head">
-                <div>
-                  <p className="rd-kicker">
-                    <span>03</span>
-                    Project Index
-                  </p>
-                  <h3>Selected concept studies</h3>
-                </div>
-                <p className="rd-work__note">
-                  A framework for the work ahead. Every study is a clearly labelled placeholder,
-                  ready to be replaced with verified THANVI project material.
-                </p>
+              <div className="rd-work__label">
+                <span>PROJECT INDEX / 04</span>
+                <span>CONCEPT PLACEHOLDERS</span>
               </div>
 
               <div className="rd-work__grid">
@@ -387,7 +383,7 @@ export default function RedesignPage() {
                       <Picture
                         name={project.image}
                         alt={`${project.title} — ${project.categoryLabel} concept study`}
-                        sizes="(max-width: 760px) 100vw, 44vw"
+                        sizes="(max-width: 700px) 100vw, (max-width: 900px) 50vw, 24vw"
                       />
                       <span className="rd-work-card__tag">CONCEPT / PLACEHOLDER</span>
                     </div>
@@ -398,42 +394,6 @@ export default function RedesignPage() {
                     <h4>{project.title}</h4>
                   </RedesignReveal>
                 ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="rd-approach rd-section" id="rd-approach" aria-labelledby="rd-approach-title">
-          <div className="rd-wrap">
-            <RedesignReveal className="rd-approach__top">
-              <span className="rd-number">1</span>
-              <span>Benefits</span>
-              <span className="rd-rule rd-rule--flex" aria-hidden="true" />
-            </RedesignReveal>
-
-            <div className="rd-approach__grid">
-              <RedesignReveal>
-                <h2 id="rd-approach-title">Transforming Spaces with Cutting-Edge Designs</h2>
-              </RedesignReveal>
-
-              <div className="rd-approach__copy">
-                <RedesignReveal delay={80}>
-                  <p>
-                    We are dedicated to amplifying your vision by forging a collaborative
-                    partnership, ensuring every detail is meticulously crafted to reflect your unique
-                    perspective.
-                  </p>
-                  <p>
-                    Embracing innovation is at the core of our ethos, propelling us to continuously
-                    pioneer the adoption of cutting-edge design technologies.
-                  </p>
-                </RedesignReveal>
-                <RedesignReveal delay={160}>
-                  <p>
-                    At our architectural practice, we offer personalized attention and create
-                    sustainable buildings that exceed expectations.
-                  </p>
-                </RedesignReveal>
               </div>
             </div>
           </div>

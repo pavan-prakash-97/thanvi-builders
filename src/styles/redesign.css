@@ -92,7 +92,7 @@ html.rd-active {
 
 .rd-section {
   position: relative;
-  padding-block: clamp(90px, 10vw, 150px);
+  padding-block: clamp(72px, 7.5vw, 112px);
 }
 
 .rd-section[id],
@@ -798,9 +798,9 @@ a.rd-switch__option:hover {
    -------------------------------------------------------------------------- */
 
 .rd-project {
-  padding-top: 0;
-  padding-bottom: 0;
+  padding-block: clamp(72px, 7.5vw, 112px);
   background: var(--rd-bg);
+  scroll-margin-top: 92px;
 }
 
 .rd-project__media {
@@ -1087,7 +1087,7 @@ a.rd-switch__option:hover {
    -------------------------------------------------------------------------- */
 
 .rd-footer {
-  padding-top: clamp(160px, 18vw, 280px);
+  padding-top: clamp(90px, 10vw, 160px);
   background: #050505;
   border-top: 0;
 }
@@ -1267,7 +1267,7 @@ a.rd-switch__option:hover {
   }
 
   .rd-section {
-    padding-block: 78px;
+    padding-block: 64px;
   }
 
   .rd-nav {
@@ -1457,7 +1457,7 @@ a.rd-switch__option:hover {
   }
 
   .rd-footer {
-    padding-top: 110px;
+    padding-top: 80px;
   }
 
   .rd-footer__wordmark {
@@ -1536,10 +1536,10 @@ a.rd-switch__option:hover {
 .rd-sec-head h2 {
   max-width: 920px;
   font-family: var(--font-sans);
-  font-size: clamp(38px, 4.6vw, 72px);
+  font-size: clamp(34px, 3.6vw, 58px);
   font-weight: 500;
-  line-height: 0.96;
-  letter-spacing: -0.06em;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
 }
 
 .rd-sec-head__body {
@@ -1570,7 +1570,7 @@ a.rd-switch__option:hover {
 .rd-about__media {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   border: 1px solid var(--rd-line);
   background: #0b0b0b;
 }
@@ -1619,10 +1619,25 @@ a.rd-switch__option:hover {
   letter-spacing: -0.025em;
 }
 
+.rd-about__body {
+  max-width: 590px;
+  margin-top: 22px;
+}
+
+.rd-about__body p {
+  color: var(--rd-muted);
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.rd-about__body p + p {
+  margin-top: 11px;
+}
+
 .rd-values {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: clamp(42px, 5vw, 68px);
+  margin-top: clamp(34px, 4vw, 52px);
   border-top: 1px solid var(--rd-line);
 }
 
@@ -1661,6 +1676,10 @@ a.rd-switch__option:hover {
   color: var(--rd-muted);
   font-size: 10.5px;
   line-height: 1.7;
+}
+
+.rd-about__cta {
+  margin-top: 24px;
 }
 
 /* Services */
@@ -1772,7 +1791,25 @@ a.rd-switch__option:hover {
 /* Project index */
 
 .rd-work {
-  margin-top: clamp(76px, 8vw, 124px);
+  margin-top: clamp(54px, 5.5vw, 76px);
+}
+
+.rd-work__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--rd-line);
+  color: var(--rd-bronze);
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.rd-work__label span:last-child {
+  color: var(--rd-muted);
 }
 
 .rd-work__head {
@@ -1803,9 +1840,9 @@ a.rd-switch__option:hover {
 
 .rd-work__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 26px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
 }
 
 .rd-work-card {
@@ -1988,6 +2025,11 @@ a.rd-switch__option:hover {
     gap: 20px;
   }
 
+  .rd-work__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
   .rd-work__note {
     max-width: 600px;
     text-align: left;
@@ -2054,7 +2096,7 @@ a.rd-switch__option:hover {
   }
 
   .rd-work {
-    margin-top: 64px;
+    margin-top: 46px;
   }
 
   .rd-work__grid {
@@ -2081,6 +2123,6 @@ a.rd-switch__option:hover {
   }
 
   .rd-footer {
-    padding-top: 110px;
+    padding-top: 80px;
   }
 }

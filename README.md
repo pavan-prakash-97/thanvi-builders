@@ -33,7 +33,7 @@ The site is configured to use a hoisted `node_modules` layout because the build 
 
 ## New Vision alternate design
 
-The alternate design is available at `/?view=redesign`. It is a separate, namespaced dark editorial page with its own styles in `src/styles/redesign.css` and shares the services, values, projects, and contact data from `src/data/site.js`. It includes dedicated About Us, Services, Projects, and Contact sections, plus the existing hero and approach content. The original design remains available at `/`, and the Original / New switch in the navigation moves between them.
+The alternate design is available at `/?view=redesign`. It is a separate, namespaced dark editorial page with its own styles in `src/styles/redesign.css` and shares the services, values, projects, and contact data from `src/data/site.js`. It includes dedicated About Us, Services, Projects, and Contact sections around the cinematic hero. The original design remains available at `/`, and the Original / New switch in the navigation moves between them.
 
 ## Hero film
 
