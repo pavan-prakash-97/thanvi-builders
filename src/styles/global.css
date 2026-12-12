@@ -4407,16 +4407,24 @@ button.contact-line:hover {
 }
 
 .footer__wordmark {
-  overflow: hidden;
+  overflow: visible;
   margin-top: clamp(40px, 5vw, 65px);
   color: transparent;
-  font-size: clamp(8rem, 18.5vw, 19rem);
+  font-size: clamp(7rem, 14.5vw, 15.5rem);
   font-weight: 500;
-  line-height: 0.68;
-  letter-spacing: -0.075em;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
   text-align: center;
-  -webkit-text-stroke: 1px rgba(214, 213, 208, 0.1);
+  -webkit-text-stroke: 0;
   user-select: none;
+}
+
+.footer__wordmark span {
+  display: block;
+  color: rgba(214, 213, 208, 0.22);
+  padding-bottom: 0.05em;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px rgba(214, 213, 208, 0.4);
 }
 
 .footer__bottom {
@@ -5640,8 +5648,8 @@ button.contact-line:hover {
   }
 
   .footer__wordmark {
-    font-size: 24vw;
-    line-height: 0.72;
+    font-size: 21vw;
+    line-height: 0.9;
     -webkit-text-stroke-width: 1px;
   }
 

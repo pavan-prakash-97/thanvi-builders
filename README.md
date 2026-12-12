@@ -41,8 +41,8 @@ The hero uses a muted 24-second construction time-lapse. On desktop it is pinned
 
 Files:
 
-- `public/videos/hero-construction.mp4` — optimized 1280×720, 24 fps, 5.6 MB
-- `public/videos/hero-construction-poster.webp` — first-frame fallback
+- `public/videos/hero-construction-v2.mp4` — optimized 1280×720, 24 fps, 6.5 MB
+- `public/videos/hero-construction-v2-poster.webp` — mid-construction fallback frame
 
 To replace the film, encode a new H.264 MP4 with `+faststart`, keep audio removed, and update the two paths in `src/components/Hero.jsx`. Keep the clip near 24 seconds or adjust the hero track height in `.hero-track`. A server that supports range requests (as `scripts/serve-dist.mjs` does) is important for smooth seeking.
 

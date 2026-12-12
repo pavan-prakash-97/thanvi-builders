@@ -276,7 +276,7 @@ export default function Hero({ active = true }) {
           <video
             ref={videoRef}
             className="hero__video"
-            poster="/videos/hero-construction-poster.webp"
+            poster="/videos/hero-construction-v2-poster.webp"
             preload="auto"
             muted
             playsInline
@@ -285,7 +285,7 @@ export default function Hero({ active = true }) {
             disablePictureInPicture
             tabIndex={-1}
           >
-            <source src="/videos/hero-construction.mp4" type="video/mp4" />
+            <source src="/videos/hero-construction-v2.mp4" type="video/mp4" />
           </video>
           <div className="hero__vignette" />
           <div className="hero__noise" />
