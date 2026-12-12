@@ -28,28 +28,27 @@
 }
 
 @font-face {
-  font-family: 'Instrument Sans';
+  font-family: 'DM Sans';
   font-style: normal;
   font-display: swap;
   font-weight: 400 700;
-  font-stretch: 100%;
-  src: url('/fonts/instrument-sans-latin-variable.woff2') format('woff2');
+  src: url('/fonts/dm-sans-latin-variable.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Instrument Serif';
+  font-family: 'DM Serif Display';
   font-style: normal;
   font-display: swap;
   font-weight: 400;
-  src: url('/fonts/instrument-serif-latin-400.woff2') format('woff2');
+  src: url('/fonts/dm-serif-display-latin-400.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Instrument Serif';
+  font-family: 'DM Serif Display';
   font-style: italic;
   font-display: swap;
   font-weight: 400;
-  src: url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+  src: url('/fonts/dm-serif-display-latin-400-italic.woff2') format('woff2');
 }
 
 :root {
@@ -72,8 +71,8 @@
 
   --font-sans: 'Manrope Variable', 'Manrope', 'Helvetica Neue', Arial, sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-primary: 'Instrument Sans', 'Manrope', 'Helvetica Neue', Arial, sans-serif;
-  --font-secondary: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  --font-primary: 'DM Sans', 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --font-secondary: 'DM Serif Display', 'Cormorant Garamond', Georgia, serif;
 
   --page-x: clamp(22px, 4.8vw, 82px);
   --max-width: 1560px;

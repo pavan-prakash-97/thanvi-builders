@@ -9,7 +9,7 @@ A premium, responsive architectural website built around a cement-and-concrete v
 - Framer Motion
 - Lenis smooth scrolling
 - Lucide icons
-- Locally hosted Instrument Sans + Instrument Serif typography for the original design; Manrope remains available for the alternate New Vision design
+- Locally hosted DM Sans + DM Serif Display typography for the original design; Manrope remains available for the alternate New Vision design
 - Locally optimized WebP photography
 - Locally optimized scroll-scrubbed MP4 hero film
 
