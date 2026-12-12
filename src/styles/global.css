@@ -817,29 +817,36 @@ ul {
   flex: 0 0 auto;
 }
 
-.nav__design-switch {
+.nav__design-switch,
+.rd-switch {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 2px;
-  border: 1px solid currentColor;
+  padding: 3px;
+  border: 1px solid rgba(244, 242, 236, 0.24);
   border-radius: 100px;
-  opacity: 0.72;
-  transition: opacity 0.3s ease;
+  background: rgba(11, 14, 13, 0.58);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
-.nav__design-switch:hover {
-  opacity: 1;
+.nav--solid .nav__design-switch {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(11, 14, 13, 0.8);
 }
 
-.nav__design-option {
+.nav__design-option,
+.rd-switch__option {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  height: 28px;
-  padding: 0 9px;
+  height: 27px;
+  min-height: 27px;
+  padding: 0 10px;
   border-radius: 100px;
+  color: rgba(244, 242, 236, 0.58);
+  font-family: 'DM Sans', 'Manrope', sans-serif;
   font-size: 7.5px;
   font-weight: 600;
   line-height: 1;
@@ -851,13 +858,20 @@ ul {
     color 0.3s ease;
 }
 
-.nav__design-option.is-active {
-  background: rgba(168, 140, 104, 0.18);
-  color: var(--bronze);
+.nav__design-option.is-active,
+.rd-switch__option.is-active {
+  background: #f4f2ec;
+  color: #050505;
 }
 
-a.nav__design-option:hover {
-  background: rgba(168, 140, 104, 0.13);
+a.nav__design-option:hover,
+a.rd-switch__option:hover {
+  background: rgba(244, 242, 236, 0.1);
+  color: #f4f2ec;
+}
+
+.rd-switch a.rd-switch__option:not(:hover) {
+  color: rgba(244, 242, 236, 0.58);
 }
 
 .nav__cta {
@@ -4590,10 +4604,6 @@ button.contact-line:hover {
     display: none;
   }
 
-  .nav__design-switch {
-    display: none;
-  }
-
   .nav__burger {
     display: block;
   }
@@ -6347,5 +6357,21 @@ html.lenis body {
 
 .lenis.lenis-stopped {
   overflow: hidden;
+}
+
+@media (max-width: 700px) {
+  .nav__design-switch,
+  .rd-switch {
+    padding: 2px;
+  }
+
+  .nav__design-option,
+  .rd-switch__option {
+    height: 24px;
+    min-height: 24px;
+    padding: 0 7px;
+    font-size: 6.5px;
+    letter-spacing: 0.1em;
+  }
 }
 

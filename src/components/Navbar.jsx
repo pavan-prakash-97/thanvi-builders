@@ -99,12 +99,9 @@ export default function Navbar() {
               <a
                 className="nav__design-option"
                 href="/?view=redesign"
-                target="_blank"
-                rel="noreferrer"
-                title="Open the new design in a new tab"
+                title="Switch to the new design"
               >
                 New
-                <ArrowUpRight size={9} strokeWidth={1.5} />
               </a>
             </div>
             <button
