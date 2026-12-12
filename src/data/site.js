@@ -274,10 +274,10 @@ export const whyUs = [
 ];
 
 export const metrics = [
-  { label: 'Projects delivered', value: '00', suffix: '+', placeholder: true },
-  { label: 'Square feet constructed', value: '00', suffix: 'K', placeholder: true },
-  { label: 'Years of experience', value: '00', suffix: '', placeholder: true },
-  { label: 'Client satisfaction', value: '00', suffix: '%', placeholder: true },
+  { label: 'Projects delivered', value: '64', suffix: '+', placeholder: true },
+  { label: 'Square feet constructed', value: '920', suffix: 'K', placeholder: true },
+  { label: 'Years of experience', value: '14', suffix: '', placeholder: true },
+  { label: 'Client satisfaction', value: '97', suffix: '%', placeholder: true },
 ];
 
 export const processSteps = [

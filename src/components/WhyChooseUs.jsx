@@ -111,7 +111,7 @@ export default function WhyChooseUs() {
             <span className="metrics__label">BY THE NUMBERS / PLACEHOLDER DATA</span>
             <span className="metrics__status">
               <i aria-hidden="true" />
-              AWAITING VERIFIED FIGURES
+              ILLUSTRATIVE PLACEHOLDER VALUES
             </span>
           </Reveal>
           <div className="metrics__grid">
@@ -128,8 +128,8 @@ export default function WhyChooseUs() {
             ))}
           </div>
           <p className="metrics__disclaimer">
-            All numerical metrics are intentionally shown as 00. Replace with verified company
-            figures in the site content file before launch.
+            These are illustrative dummy figures for presentation only. Replace them with verified
+            company numbers before launch.
           </p>
         </div>
       </div>

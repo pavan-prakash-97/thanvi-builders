@@ -9,7 +9,7 @@ A premium, responsive architectural website built around a cement-and-concrete v
 - Framer Motion
 - Lenis smooth scrolling
 - Lucide icons
-- Locally hosted Manrope + Cormorant Garamond fonts
+- Locally hosted Fjalla One + Literata typography for the original design; Manrope remains available for the alternate New Vision design
 - Locally optimized WebP photography
 - Locally optimized scroll-scrubbed MP4 hero film
 
@@ -83,7 +83,7 @@ All company-specific details are intentionally placeholders:
 
 - **Contact details** — update `contact.phone`, `contact.email`, `contact.address`, `contact.whatsapp`, `contact.mapsQuery`, and social URLs in `src/data/site.js`.
 - **Project portfolio** — replace the eight concept studies in `src/data/site.js` with verified projects, locations, imagery, and credentials.
-- **Statistics** — replace the four `00` metrics in `src/data/site.js` with verified figures. The UI labels them as editable placeholders.
+- **Statistics** — replace the four illustrative dummy metrics in `src/data/site.js` with verified figures. The UI labels them as editable placeholders.
 - **Images** — replace `/public/images/*` with approved company photography when available.
 - **Google Maps** — replace the visual map placeholder in `src/components/Contact.jsx` with an embed after confirming the office address.
 - **Copyright line** — retained from the supplied brief. Update if needed.

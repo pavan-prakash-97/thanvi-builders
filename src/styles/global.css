@@ -27,6 +27,30 @@
   src: url('/fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2');
 }
 
+@font-face {
+  font-family: 'Fjalla One';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/fjalla-one-latin-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('/fonts/literata-latin-variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Literata';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('/fonts/literata-latin-variable-italic.woff2') format('woff2');
+}
+
 :root {
   --cement: #a7a7a2;
   --concrete: #777873;
@@ -47,6 +71,8 @@
 
   --font-sans: 'Manrope Variable', 'Manrope', 'Helvetica Neue', Arial, sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-primary: 'Fjalla One', 'Arial Narrow', Arial, sans-serif;
+  --font-secondary: 'Literata', Georgia, 'Times New Roman', serif;
 
   --page-x: clamp(22px, 4.8vw, 82px);
   --max-width: 1560px;
@@ -80,6 +106,20 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+body:not(.rd-mode) {
+  --font-sans: var(--font-primary);
+  --font-serif: var(--font-secondary);
+  font-family: var(--font-primary);
+}
+
+body:not(.rd-mode) :where(p, li, blockquote, figcaption, input, textarea, select) {
+  font-family: var(--font-secondary);
+}
+
+body:not(.rd-mode) :where(.contact-consent > span:not(.contact-consent__box), .field__error) {
+  font-family: var(--font-secondary);
 }
 
 body.intro-active,
