@@ -164,7 +164,7 @@ export const projects = [
     categoryLabel: 'Infrastructure',
     image: 'project-infrastructure',
     code: 'CS—05',
-    size: 'wide',
+    size: 'full',
     summary:
       'An urban infrastructure study exploring public realm, movement corridors, and the spaces between buildings.',
     scope: 'Urban framework',
@@ -203,7 +203,7 @@ export const projects = [
     categoryLabel: 'Apartments',
     image: 'project-penthouse',
     code: 'CS—08',
-    size: 'large',
+    size: 'normal',
     summary:
       'A penthouse interior study balancing softness and structure through warm timber, linen, and uninterrupted sightlines.',
     scope: 'Interior architecture',

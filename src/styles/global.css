@@ -2203,6 +2203,10 @@ ul {
   grid-column: span 2;
 }
 
+.project-card--full {
+  grid-column: 1 / -1;
+}
+
 .project-card--tall {
   grid-row: span 2;
 }
@@ -5992,8 +5996,13 @@ button.contact-line:hover {
 
 @media (min-width: 1025px) {
   .about__grid {
-    grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
-    gap: clamp(44px, 4.5vw, 72px);
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    gap: clamp(76px, 6.5vw, 112px);
+  }
+
+  .about__content {
+    padding-top: 0;
+    padding-left: clamp(8px, 1.2vw, 20px);
   }
 
   .about__media-lockup {
@@ -6007,10 +6016,6 @@ button.contact-line:hover {
 
   .about__visual {
     padding-bottom: 53px;
-  }
-
-  .about__content {
-    padding-top: 0;
   }
 
   .about__stamp {

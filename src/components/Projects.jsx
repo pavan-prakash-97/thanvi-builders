@@ -101,7 +101,11 @@ export default function Projects() {
                   <Picture
                     name={project.image}
                     alt={`${project.title} — ${project.categoryLabel} concept study`}
-                    sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw"
+                    sizes={
+                      project.size === 'full'
+                        ? '(max-width: 700px) 100vw, 92vw'
+                        : '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw'
+                    }
                   />
                   <span className="project-card__shade" aria-hidden="true" />
                   <span className="project-card__index">{project.code}</span>
