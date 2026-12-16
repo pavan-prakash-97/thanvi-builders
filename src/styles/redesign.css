@@ -1290,7 +1290,11 @@ html.rd-active {
   }
 
   .rd-brand {
-    font-size: 16px;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 11em;
+    font-size: 15px;
+    line-height: 1.15;
   }
 
   .rd-nav__actions {
