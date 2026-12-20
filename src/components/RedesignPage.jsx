@@ -51,8 +51,8 @@ function useRedesignPage() {
     body.classList.add('rd-mode');
     html.classList.add('rd-active');
     document.title = 'THANVI Builders & Developers | Building Excellence. Creating Landmarks.';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#17251F');
-    if (root) root.style.background = '#17251F';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#080808');
+    if (root) root.style.background = '#080808';
 
     const nodes = Array.from(document.querySelectorAll('.rd-reveal'));
     nodes.forEach((node) => node.classList.add('rd-reveal--ready'));
