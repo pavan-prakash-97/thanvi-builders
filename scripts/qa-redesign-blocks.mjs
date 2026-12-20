@@ -22,7 +22,7 @@ async function inspect(name, viewport, mobile = false) {
     if (message.type() === 'error') errors.push(`CONSOLE ${name}: ${message.text()}`);
   });
 
-  await page.goto('http://127.0.0.1:4173/?view=redesign', {
+  await page.goto('http://127.0.0.1:4173/', {
     waitUntil: 'domcontentloaded',
     timeout: 120000,
   });

@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { ChevronsLeftRight } from 'lucide-react';
+import { toAvif } from './Primitives';
 
 const clamp = (value) => Math.min(100, Math.max(0, value));
 
@@ -77,31 +78,37 @@ export default function BeforeAfter({
       onPointerCancel={endDrag}
       onKeyDown={handleKeyDown}
     >
-      <img
-        className="compare__image compare__before"
-        src={before}
-        srcSet={beforeSrcSet}
-        sizes="(max-width: 760px) 100vw, 45vw"
-        alt=""
-        loading="lazy"
-        decoding="async"
-        draggable="false"
-      />
-      <div
-        className="compare__after"
-        style={{ clipPath: `inset(0 0 0 ${position}%)` }}
-        aria-hidden="true"
-      >
+      <picture>
+        <source type="image/avif" srcSet={toAvif(beforeSrcSet)} sizes="(max-width: 760px) 100vw, 45vw" />
         <img
-          className="compare__image"
-          src={after}
-          srcSet={afterSrcSet}
+          className="compare__image compare__before"
+          src={before}
+          srcSet={beforeSrcSet}
           sizes="(max-width: 760px) 100vw, 45vw"
           alt=""
           loading="lazy"
           decoding="async"
           draggable="false"
         />
+      </picture>
+      <div
+        className="compare__after"
+        style={{ clipPath: `inset(0 0 0 ${position}%)` }}
+        aria-hidden="true"
+      >
+        <picture>
+          <source type="image/avif" srcSet={toAvif(afterSrcSet)} sizes="(max-width: 760px) 100vw, 45vw" />
+          <img
+            className="compare__image"
+            src={after}
+            srcSet={afterSrcSet}
+            sizes="(max-width: 760px) 100vw, 45vw"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            draggable="false"
+          />
+        </picture>
       </div>
 
       <span className="compare__shade" aria-hidden="true" />

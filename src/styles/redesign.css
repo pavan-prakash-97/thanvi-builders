@@ -4,9 +4,33 @@
    All classes are namespaced with .rd- to leave the existing site untouched.
    ========================================================================== */
 
+@font-face {
+  font-family: 'Montserrat Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/montserrat-latin-variable.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Montserrat Variable';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/montserrat-latin-variable-italic.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-latin-variable.woff2') format('woff2-variations');
+}
+
 body.rd-mode {
-  background: #050505;
-  color: #f4f2ec;
+  background: #17251f;
+  color: #f3f0e9;
   cursor: auto;
   overflow-x: hidden;
 }
@@ -17,16 +41,19 @@ body.rd-menu-open {
 
 html.rd-active {
   scroll-behavior: smooth;
-  background: #050505;
+  background: #17251f;
 }
 
 .rd-page {
-  --rd-bg: #050505;
-  --rd-text: #f4f2ec;
-  --rd-muted: #9a9891;
-  --rd-line: rgba(244, 242, 236, 0.17);
-  --rd-bronze: #c2a67d;
+  --rd-bg: #17251f;
+  --rd-text: #f3f0e9;
+  --rd-muted: #a3aca5;
+  --rd-line: rgba(243, 240, 233, 0.17);
+  --rd-bronze: #c1a16a;
   --rd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Design direction: Montserrat for headings, Inter for body text. */
+  --font-sans: 'Inter Variable', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --rd-font-heading: 'Montserrat Variable', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   position: relative;
   min-height: 100vh;
   overflow: clip;
@@ -67,7 +94,7 @@ html.rd-active {
 
 .rd-page ::selection {
   background: var(--rd-bronze);
-  color: #050505;
+  color: #17251f;
 }
 
 .rd-page::after {
@@ -107,8 +134,8 @@ html.rd-active {
   left: 12px;
   z-index: 500;
   padding: 11px 16px;
-  background: #f4f2ec;
-  color: #050505 !important;
+  background: #f3f0e9;
+  color: #17251f !important;
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -149,8 +176,8 @@ html.rd-active {
 }
 
 .rd-nav.is-scrolled {
-  background: rgba(5, 5, 5, 0.82);
-  border-bottom-color: rgba(244, 242, 236, 0.1);
+  background: rgba(23, 37, 31, 0.82);
+  border-bottom-color: rgba(243, 240, 233, 0.1);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
@@ -173,7 +200,7 @@ html.rd-active {
   bottom: 0;
   width: min(1120px, calc(100% - clamp(44px, 10.4vw, 192px)));
   height: 1px;
-  background: rgba(244, 242, 236, 0.16);
+  background: rgba(243, 240, 233, 0.16);
   transform: translateX(-50%);
 }
 
@@ -215,7 +242,7 @@ html.rd-active {
 }
 
 .rd-brand__type small {
-  color: rgba(244, 242, 236, 0.6);
+  color: rgba(243, 240, 233, 0.6);
   font-size: 6.4px;
   font-weight: 600;
   line-height: 1;
@@ -233,7 +260,7 @@ html.rd-active {
 .rd-nav__links a {
   position: relative;
   padding: 8px 0;
-  color: rgba(244, 242, 236, 0.72);
+  color: rgba(243, 240, 233, 0.72);
   font-size: 9.5px;
   font-weight: 550;
   line-height: 1;
@@ -277,7 +304,7 @@ html.rd-active {
   gap: 11px;
   height: 39px;
   padding: 0 16px;
-  border: 1px solid rgba(244, 242, 236, 0.5);
+  border: 1px solid rgba(243, 240, 233, 0.5);
   border-radius: 100px;
   color: var(--rd-text);
   font-size: 8px;
@@ -294,7 +321,7 @@ html.rd-active {
 .rd-nav__cta:hover {
   background: var(--rd-text);
   border-color: var(--rd-text);
-  color: #050505;
+  color: #17251f;
 }
 
 .rd-nav__cta svg {
@@ -310,7 +337,7 @@ html.rd-active {
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid rgba(244, 242, 236, 0.4);
+  border: 1px solid rgba(243, 240, 233, 0.4);
   border-radius: 50%;
   color: var(--rd-text);
 }
@@ -325,8 +352,8 @@ html.rd-active {
   flex-direction: column;
   padding: 118px clamp(24px, 7vw, 52px) 34px;
   background:
-    radial-gradient(ellipse at 75% 12%, rgba(194, 166, 125, 0.09), transparent 45%),
-    #050505;
+    radial-gradient(ellipse at 75% 12%, rgba(193, 161, 106, 0.09), transparent 45%),
+    #17251f;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -355,7 +382,7 @@ html.rd-active {
   gap: 18px;
   padding-bottom: 24px;
   border-bottom: 1px solid var(--rd-line);
-  color: rgba(244, 242, 236, 0.5);
+  color: rgba(243, 240, 233, 0.5);
   font-size: 8px;
   letter-spacing: 0.16em;
 }
@@ -414,7 +441,7 @@ html.rd-active {
   justify-content: center;
   overflow: hidden;
   isolation: isolate;
-  background: #050505;
+  background: #17251f;
 }
 
 .rd-hero__media,
@@ -425,7 +452,7 @@ html.rd-active {
 
 .rd-hero__media {
   z-index: -3;
-  background: #050505;
+  background: #17251f;
 }
 
 .rd-hero__media img {
@@ -450,9 +477,9 @@ html.rd-active {
 .rd-hero__veil {
   z-index: -2;
   background:
-    radial-gradient(ellipse at 50% 42%, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0.06) 34%, rgba(5, 5, 5, 0.64) 72%, #050505 100%),
-    linear-gradient(180deg, rgba(5, 5, 5, 0.64) 0%, transparent 22%, transparent 57%, rgba(5, 5, 5, 0.55) 82%, #050505 100%),
-    linear-gradient(90deg, #050505 0%, rgba(5, 5, 5, 0.38) 12%, transparent 30%, transparent 70%, rgba(5, 5, 5, 0.38) 88%, #050505 100%);
+    radial-gradient(ellipse at 50% 42%, rgba(23, 37, 31, 0) 0%, rgba(23, 37, 31, 0.06) 34%, rgba(23, 37, 31, 0.64) 72%, #17251f 100%),
+    linear-gradient(180deg, rgba(23, 37, 31, 0.64) 0%, transparent 22%, transparent 57%, rgba(23, 37, 31, 0.55) 82%, #17251f 100%),
+    linear-gradient(90deg, #17251f 0%, rgba(23, 37, 31, 0.38) 12%, transparent 30%, transparent 70%, rgba(23, 37, 31, 0.38) 88%, #17251f 100%);
 }
 
 .rd-hero__frame {
@@ -460,15 +487,15 @@ html.rd-active {
   inset: 88px clamp(22px, 5.2vw, 96px) 54px;
   z-index: 1;
   pointer-events: none;
-  border-top: 1px solid rgba(244, 242, 236, 0.08);
-  border-bottom: 1px solid rgba(244, 242, 236, 0.08);
+  border-top: 1px solid rgba(243, 240, 233, 0.08);
+  border-bottom: 1px solid rgba(243, 240, 233, 0.08);
 }
 
 .rd-hero__frame span {
   position: absolute;
   width: 28px;
   height: 1px;
-  background: rgba(244, 242, 236, 0.34);
+  background: rgba(243, 240, 233, 0.34);
 }
 
 .rd-hero__frame span:nth-child(1) {
@@ -503,7 +530,7 @@ html.rd-active {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: rgba(244, 242, 236, 0.62);
+  color: rgba(243, 240, 233, 0.62);
   font-size: 8px;
   font-weight: 600;
   line-height: 1.2;
@@ -546,14 +573,14 @@ html.rd-active {
   font-weight: 600;
   line-height: 0.94;
   letter-spacing: -0.04em;
-  color: rgba(244, 242, 236, 0.92);
+  color: rgba(243, 240, 233, 0.92);
   animation: rdHeadlineIn 1.25s 0.42s var(--rd-ease) both;
 }
 
 .rd-hero__note {
   max-width: 390px;
   margin: 30px auto 0;
-  color: rgba(244, 242, 236, 0.52);
+  color: rgba(243, 240, 233, 0.52);
   font-size: 11px;
   line-height: 1.7;
   letter-spacing: 0.015em;
@@ -570,7 +597,7 @@ html.rd-active {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  color: rgba(244, 242, 236, 0.42);
+  color: rgba(243, 240, 233, 0.42);
   font-size: 7px;
   font-weight: 600;
   letter-spacing: 0.17em;
@@ -582,7 +609,7 @@ html.rd-active {
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  color: rgba(244, 242, 236, 0.72);
+  color: rgba(243, 240, 233, 0.72);
 }
 
 .rd-hero__foot a:hover {
@@ -649,7 +676,7 @@ html.rd-active {
   justify-content: center;
   width: 27px;
   height: 27px;
-  border: 1px solid rgba(194, 166, 125, 0.35);
+  border: 1px solid rgba(193, 161, 106, 0.35);
   border-radius: 50%;
   color: var(--rd-bronze);
   font-size: 7px;
@@ -672,7 +699,7 @@ html.rd-active {
   align-items: center;
   gap: 11px;
   padding-bottom: 6px;
-  border-bottom: 1px solid rgba(244, 242, 236, 0.28);
+  border-bottom: 1px solid rgba(243, 240, 233, 0.28);
   color: var(--rd-text);
   font-size: 9px;
   font-weight: 600;
@@ -713,7 +740,7 @@ html.rd-active {
 }
 
 .rd-overline {
-  color: rgba(244, 242, 236, 0.7);
+  color: rgba(243, 240, 233, 0.7);
   font-size: 9px;
   font-weight: 500;
   line-height: 1.4;
@@ -736,7 +763,7 @@ html.rd-active {
 }
 
 .rd-intro__copy p {
-  color: rgba(244, 242, 236, 0.58);
+  color: rgba(243, 240, 233, 0.58);
   font-size: 10.5px;
   font-weight: 400;
   line-height: 1.8;
@@ -774,7 +801,7 @@ html.rd-active {
   overflow: hidden;
   aspect-ratio: 3 / 1.02;
   border-radius: 22px;
-  background: #0b0b0b;
+  background: #1c2c25;
 }
 
 .rd-project__media::after {
@@ -783,8 +810,8 @@ html.rd-active {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 38%, rgba(5, 5, 5, 0.04), rgba(5, 5, 5, 0.3) 72%, rgba(5, 5, 5, 0.7) 100%),
-    linear-gradient(180deg, rgba(5, 5, 5, 0.5) 0%, rgba(5, 5, 5, 0.14) 28%, rgba(5, 5, 5, 0.42) 68%, rgba(5, 5, 5, 0.92) 100%);
+    radial-gradient(ellipse at 50% 38%, rgba(23, 37, 31, 0.04), rgba(23, 37, 31, 0.3) 72%, rgba(23, 37, 31, 0.7) 100%),
+    linear-gradient(180deg, rgba(23, 37, 31, 0.5) 0%, rgba(23, 37, 31, 0.14) 28%, rgba(23, 37, 31, 0.42) 68%, rgba(23, 37, 31, 0.92) 100%);
 }
 
 .rd-project__media img {
@@ -807,7 +834,7 @@ html.rd-active {
   position: absolute;
   top: 20px;
   z-index: 2;
-  color: rgba(244, 242, 236, 0.66);
+  color: rgba(243, 240, 233, 0.66);
   font-size: 7px;
   font-weight: 600;
   letter-spacing: 0.17em;
@@ -817,7 +844,7 @@ html.rd-active {
 .rd-project__tag {
   left: 20px;
   padding: 7px 10px;
-  border: 1px solid rgba(244, 242, 236, 0.23);
+  border: 1px solid rgba(243, 240, 233, 0.23);
   border-radius: 100px;
   -webkit-backdrop-filter: blur(7px);
   backdrop-filter: blur(7px);
@@ -852,7 +879,7 @@ html.rd-active {
   border: 1px solid rgba(255, 255, 255, 0.27);
   border-radius: 26px;
   background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.055) 38%, rgba(10, 10, 9, 0.18) 100%);
+    linear-gradient(145deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.055) 38%, rgba(14, 24, 20, 0.18) 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.48),
     inset 0 -1px 0 rgba(255, 255, 255, 0.08),
@@ -913,7 +940,7 @@ html.rd-active {
 
 .rd-stats__note {
   margin-top: 9px;
-  color: #5f5e59;
+  color: #6e7a73;
   font-size: 7.5px;
   letter-spacing: 0.02em;
 }
@@ -944,7 +971,7 @@ html.rd-active {
   justify-content: center;
   width: 34px;
   height: 34px;
-  border: 1px solid rgba(244, 242, 236, 0.54);
+  border: 1px solid rgba(243, 240, 233, 0.54);
   border-radius: 50%;
   color: var(--rd-text);
   font-size: 12px;
@@ -976,7 +1003,7 @@ html.rd-active {
 }
 
 .rd-approach__copy p {
-  color: rgba(244, 242, 236, 0.55);
+  color: rgba(243, 240, 233, 0.55);
   font-size: 10.5px;
   line-height: 1.72;
 }
@@ -1033,7 +1060,7 @@ html.rd-active {
 .rd-contact-band {
   padding-block: clamp(74px, 8vw, 110px);
   border-top: 1px solid var(--rd-line);
-  background: #080808;
+  background: #13201a;
 }
 
 .rd-contact-band__inner {
@@ -1062,7 +1089,7 @@ html.rd-active {
   min-width: 240px;
   height: 58px;
   padding: 0 22px;
-  border: 1px solid rgba(244, 242, 236, 0.45);
+  border: 1px solid rgba(243, 240, 233, 0.45);
   border-radius: 100px;
   color: var(--rd-text);
   font-size: 9px;
@@ -1078,7 +1105,7 @@ html.rd-active {
 .rd-button:hover {
   background: var(--rd-text);
   border-color: var(--rd-text);
-  color: #050505;
+  color: #17251f;
 }
 
 .rd-button svg {
@@ -1095,7 +1122,7 @@ html.rd-active {
 
 .rd-footer {
   padding-top: clamp(90px, 10vw, 160px);
-  background: #050505;
+  background: #17251f;
   border-top: 0;
 }
 
@@ -1124,7 +1151,7 @@ html.rd-active {
   margin-top: 34px;
   padding: 18px 0 24px;
   border-top: 1px solid var(--rd-line);
-  color: rgba(244, 242, 236, 0.44);
+  color: rgba(243, 240, 233, 0.44);
   font-size: 8px;
   letter-spacing: 0.02em;
 }
@@ -1316,8 +1343,8 @@ html.rd-active {
 
   .rd-hero__veil {
     background:
-      radial-gradient(ellipse at 50% 42%, rgba(5, 5, 5, 0.08) 0%, rgba(5, 5, 5, 0.24) 48%, rgba(5, 5, 5, 0.78) 100%),
-      linear-gradient(180deg, rgba(5, 5, 5, 0.55) 0%, transparent 25%, transparent 62%, #050505 100%);
+      radial-gradient(ellipse at 50% 42%, rgba(23, 37, 31, 0.08) 0%, rgba(23, 37, 31, 0.24) 48%, rgba(23, 37, 31, 0.78) 100%),
+      linear-gradient(180deg, rgba(23, 37, 31, 0.55) 0%, transparent 25%, transparent 62%, #17251f 100%);
   }
 
   .rd-hero__frame {
@@ -1584,7 +1611,7 @@ html.rd-active {
   overflow: hidden;
   aspect-ratio: 1 / 1;
   border: 1px solid var(--rd-line);
-  background: #0b0b0b;
+  background: #1c2c25;
 }
 
 .rd-about__media img {
@@ -1607,15 +1634,233 @@ html.rd-active {
   left: 18px;
   bottom: 18px;
   padding: 8px 10px;
-  border: 1px solid rgba(244, 242, 236, 0.24);
+  border: 1px solid rgba(243, 240, 233, 0.24);
   border-radius: 100px;
-  background: rgba(5, 5, 5, 0.52);
-  color: rgba(244, 242, 236, 0.68);
+  background: rgba(23, 37, 31, 0.52);
+  color: rgba(243, 240, 233, 0.68);
   font-size: 7px;
   font-weight: 600;
   letter-spacing: 0.16em;
   -webkit-backdrop-filter: blur(9px);
   backdrop-filter: blur(9px);
+}
+
+/* --------------------------------------------------------------------------
+   AboutFilmLockup (About) and BeforeAfter (Projects) use the base
+   .about__* / .compare* styles in global.css; this block themes them.
+   -------------------------------------------------------------------------- */
+
+/* Film lockup: room above for the rotating stamp and below for the
+   overhanging inset card. */
+.rd-about__visual {
+  position: relative;
+  padding: 44px 0 62px;
+}
+
+.rd-page .about__image-frame {
+  border: 1px solid var(--rd-line);
+  background: #1c2c25;
+}
+
+.rd-page .about__image-frame::after {
+  background:
+    linear-gradient(180deg, rgba(23, 37, 31, 0.3), transparent 28%),
+    linear-gradient(0deg, rgba(23, 37, 31, 0.62), transparent 40%);
+}
+
+.rd-page .about__video {
+  filter: saturate(0.52) contrast(1.04) brightness(0.8);
+  transition:
+    transform 1.3s var(--rd-ease),
+    filter 0.8s ease;
+}
+
+.rd-page .about__image-frame:hover .about__video {
+  transform: scale(1.025);
+  filter: saturate(0.68) contrast(1.02) brightness(0.88);
+}
+
+.rd-page .about__image-index {
+  left: 18px;
+  bottom: 18px;
+  gap: 8px;
+  padding: 8px 10px;
+  border-color: rgba(243, 240, 233, 0.24);
+  background: rgba(23, 37, 31, 0.52);
+  color: rgba(243, 240, 233, 0.68);
+  font-size: 7px;
+  letter-spacing: 0.16em;
+}
+
+.rd-page .about__image-index i {
+  background: var(--rd-bronze);
+  box-shadow: 0 0 0 4px rgba(193, 161, 106, 0.16);
+}
+
+.rd-page .about__inset {
+  padding: 6px;
+  border: 1px solid var(--rd-line);
+  background: #1c2c25;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+}
+
+.rd-page .about__inset img {
+  filter: saturate(0.6) contrast(1.03) brightness(0.84);
+}
+
+.rd-page .about__inset span {
+  padding: 10px 4px 4px;
+  color: var(--rd-muted);
+  font-size: 7px;
+  letter-spacing: 0.16em;
+}
+
+.rd-page .about__stamp {
+  color: var(--rd-muted);
+}
+
+.rd-page .about__stamp > span {
+  color: var(--rd-bronze);
+}
+
+/* Before/after slider. */
+.rd-compare {
+  width: min(100%, 1040px);
+  margin: clamp(54px, 5.5vw, 76px) auto 0;
+}
+
+.rd-page .compare {
+  border: 1px solid var(--rd-line);
+  border-radius: 22px;
+  background: #1c2c25;
+}
+
+.rd-page .compare:focus-visible {
+  outline: 1px solid var(--rd-bronze);
+  outline-offset: 5px;
+}
+
+.rd-page .compare__image {
+  filter: saturate(0.64) contrast(1.03) brightness(0.8);
+}
+
+.rd-page .compare__before {
+  filter: grayscale(0.62) contrast(1.06) brightness(0.72);
+}
+
+.rd-page .compare__shade {
+  background:
+    linear-gradient(180deg, rgba(23, 37, 31, 0.42), transparent 24%),
+    linear-gradient(0deg, rgba(23, 37, 31, 0.66), transparent 36%);
+}
+
+.rd-page .compare__hint,
+.rd-page .compare__label {
+  padding: 8px 11px;
+  border: 1px solid rgba(243, 240, 233, 0.24);
+  border-radius: 100px;
+  background: rgba(23, 37, 31, 0.48);
+  color: rgba(243, 240, 233, 0.72);
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+
+.rd-page .compare__hint {
+  top: 18px;
+}
+
+.rd-page .compare__label {
+  bottom: 18px;
+}
+
+.rd-page .compare__label--before {
+  left: 18px;
+}
+
+.rd-page .compare__label--after {
+  right: 18px;
+  border-color: #f3f0e9;
+  background: #f3f0e9;
+  color: #17251f;
+}
+
+.rd-page .compare__divider {
+  background: rgba(243, 240, 233, 0.72);
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.5);
+}
+
+.rd-page .compare__handle {
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(243, 240, 233, 0.55);
+  background: rgba(23, 37, 31, 0.55);
+  color: var(--rd-text);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    background 0.35s ease,
+    color 0.35s ease;
+}
+
+.rd-page .compare:hover .compare__handle,
+.rd-page .compare:focus-visible .compare__handle {
+  background: #f3f0e9;
+  color: #17251f;
+}
+
+.rd-compare__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 14px;
+  color: var(--rd-muted);
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.rd-compare__caption span:first-child {
+  color: var(--rd-bronze);
+}
+
+@media (max-width: 700px) {
+  .rd-page .compare {
+    border-radius: 14px;
+  }
+
+  .rd-page .compare__hint {
+    top: 10px;
+    padding: 6px 9px;
+    font-size: 6.5px;
+  }
+
+  .rd-page .compare__label {
+    bottom: 10px;
+    padding: 6px 9px;
+    font-size: 6.5px;
+  }
+
+  .rd-page .compare__label--before {
+    left: 10px;
+  }
+
+  .rd-page .compare__label--after {
+    right: 10px;
+  }
+
+  .rd-page .compare__handle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .rd-page .about__image-index {
+    left: 12px;
+    bottom: 12px;
+  }
 }
 
 .rd-about__copy {
@@ -1698,7 +1943,7 @@ html.rd-active {
 
 .rd-services {
   border-top: 1px solid var(--rd-line);
-  background: #070707;
+  background: #13201a;
 }
 
 .rd-services__grid {
@@ -1718,7 +1963,7 @@ html.rd-active {
   flex-direction: column;
   overflow: hidden;
   padding: 22px 22px 26px;
-  background: #0b0b0b;
+  background: #1c2c25;
   transition: background 0.4s ease;
 }
 
@@ -1741,12 +1986,12 @@ html.rd-active {
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(5, 5, 5, 0.7) 0%, rgba(5, 5, 5, 0.08) 36%, rgba(5, 5, 5, 0.66) 70%, rgba(5, 5, 5, 0.97) 100%),
-    linear-gradient(90deg, rgba(5, 5, 5, 0.28), transparent 62%);
+    linear-gradient(180deg, rgba(23, 37, 31, 0.7) 0%, rgba(23, 37, 31, 0.08) 36%, rgba(23, 37, 31, 0.66) 70%, rgba(23, 37, 31, 0.97) 100%),
+    linear-gradient(90deg, rgba(23, 37, 31, 0.28), transparent 62%);
 }
 
 .rd-service:hover {
-  background: #0d0d0d;
+  background: #1c2c25;
 }
 
 .rd-service:hover .rd-service__image {
@@ -1767,7 +2012,7 @@ html.rd-active {
 }
 
 .rd-service__top svg {
-  color: rgba(244, 242, 236, 0.62);
+  color: rgba(243, 240, 233, 0.62);
   transition:
     color 0.3s ease,
     transform 0.35s var(--rd-ease);
@@ -1795,7 +2040,7 @@ html.rd-active {
   z-index: 1;
   max-width: 270px;
   margin-top: 9px;
-  color: rgba(244, 242, 236, 0.62);
+  color: rgba(243, 240, 233, 0.62);
   font-size: 10.5px;
   line-height: 1.7;
 }
@@ -1865,7 +2110,7 @@ html.rd-active {
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  background: #0b0b0b;
+  background: #1c2c25;
 }
 
 .rd-work-card__media img {
@@ -1888,10 +2133,10 @@ html.rd-active {
   top: 15px;
   left: 15px;
   padding: 6px 9px;
-  border: 1px solid rgba(244, 242, 236, 0.24);
+  border: 1px solid rgba(243, 240, 233, 0.24);
   border-radius: 100px;
-  background: rgba(5, 5, 5, 0.44);
-  color: rgba(244, 242, 236, 0.66);
+  background: rgba(23, 37, 31, 0.44);
+  color: rgba(243, 240, 233, 0.66);
   font-size: 6.5px;
   font-weight: 600;
   letter-spacing: 0.15em;
@@ -1905,7 +2150,7 @@ html.rd-active {
   justify-content: space-between;
   gap: 20px;
   margin-top: 12px;
-  color: rgba(244, 242, 236, 0.4);
+  color: rgba(243, 240, 233, 0.4);
   font-size: 7px;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -1929,7 +2174,7 @@ html.rd-active {
 
 .rd-contact {
   border-top: 1px solid var(--rd-line);
-  background: #080808;
+  background: #13201a;
 }
 
 .rd-contact__grid {
@@ -1971,8 +2216,8 @@ html.rd-active {
   padding: 28px;
   border: 1px solid var(--rd-line);
   background:
-    linear-gradient(145deg, rgba(244, 242, 236, 0.055), rgba(244, 242, 236, 0.01)),
-    #070707;
+    linear-gradient(145deg, rgba(243, 240, 233, 0.055), rgba(243, 240, 233, 0.01)),
+    #13201a;
 }
 
 .rd-contact__panel-label {
@@ -1999,7 +2244,7 @@ html.rd-active {
 
 .rd-contact__note {
   margin-top: 18px;
-  color: #64625c;
+  color: #6e7a73;
   font-size: 8px;
   line-height: 1.7;
 }
@@ -2149,4 +2394,2654 @@ html.rd-active {
   .rd-footer {
     padding-top: 80px;
   }
+}
+
+/* ==========================================================================
+   Company content pass: typography, hero copy, vision / mission, services,
+   project status, why choose us, process, contact and footer.
+   ========================================================================== */
+
+/* Headings use Montserrat; it runs wider than the old face, so tracking is
+   relaxed from the previous tight settings. */
+.rd-page h1,
+.rd-page h2,
+.rd-page h3,
+.rd-page h4,
+.rd-page .rd-hero h1 > em,
+.rd-page .rd-brand,
+.rd-page .rd-footer__wordmark,
+.rd-page .rd-stat__value,
+.rd-page .rd-contact__panel-title,
+.rd-page .rd-commitment__title,
+.rd-page .rd-menu nav a {
+  font-family: var(--rd-font-heading);
+}
+
+.rd-page .rd-sec-head h2 {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.rd-page .rd-service h3,
+.rd-page .rd-value h3,
+.rd-page .rd-work-card h4 {
+  letter-spacing: -0.01em;
+}
+
+.rd-page .rd-footer__wordmark {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Hero */
+
+.rd-hero {
+  min-height: 100svh;
+}
+
+/* A soft pool of the page green behind the copy keeps the paragraph legible
+   over the busy dome photograph. */
+.rd-hero__content::before {
+  content: '';
+  position: absolute;
+  inset: 12% 8% 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 54% 50% at 50% 58%, rgba(23, 37, 31, 0.86), rgba(23, 37, 31, 0.5) 55%, transparent 80%);
+}
+
+.rd-hero__eyebrow {
+  color: rgba(243, 240, 233, 0.78);
+}
+
+.rd-hero h1 {
+  margin-top: 26px;
+}
+
+.rd-hero h1 > span {
+  font-size: clamp(40px, 5.6vw, 88px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.rd-hero h1 > em {
+  margin-top: 0.42em;
+  font-family: var(--rd-font-heading);
+  font-size: clamp(18px, 2vw, 31px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--rd-bronze);
+}
+
+.rd-hero__note {
+  max-width: 640px;
+  margin-top: 30px;
+  color: rgba(243, 240, 233, 0.74);
+  font-size: clamp(12.5px, 1vw, 14px);
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+.rd-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 36px;
+  animation: rdFadeUp 0.9s 1s var(--rd-ease) both;
+}
+
+.rd-hero__actions .rd-button {
+  min-width: 228px;
+  height: 54px;
+}
+
+.rd-page .rd-button--solid {
+  border-color: var(--rd-text);
+  background: var(--rd-text);
+  color: var(--rd-bg);
+}
+
+.rd-page .rd-button--solid:hover {
+  border-color: var(--rd-bronze);
+  background: var(--rd-bronze);
+  color: var(--rd-bg);
+}
+
+/* About: vision, mission, core values, commitment */
+
+.rd-about__eyebrow {
+  margin-bottom: 16px;
+  color: var(--rd-bronze);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.rd-value__text {
+  max-width: 280px;
+  margin-top: 12px;
+  color: var(--rd-text);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.rd-mission {
+  display: grid;
+  gap: 9px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rd-mission li {
+  position: relative;
+  padding-left: 14px;
+  color: var(--rd-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.rd-mission li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 5px;
+  height: 1px;
+  background: var(--rd-bronze);
+}
+
+.rd-core {
+  margin-top: 28px;
+}
+
+.rd-core__label {
+  display: block;
+  color: var(--rd-bronze);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.rd-core__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rd-core__list li {
+  padding: 8px 13px;
+  border: 1px solid var(--rd-line);
+  border-radius: 100px;
+  color: var(--rd-text);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.rd-commitment {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.55fr) minmax(0, 1.1fr) minmax(0, 0.55fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: start;
+  margin-top: clamp(70px, 8vw, 120px);
+  padding-top: clamp(34px, 4vw, 52px);
+  border-top: 1px solid var(--rd-line);
+}
+
+.rd-commitment .rd-kicker {
+  padding-top: 9px;
+}
+
+.rd-commitment__title {
+  font-size: clamp(26px, 2.8vw, 44px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.rd-commitment__title em {
+  color: var(--rd-bronze);
+  font-style: normal;
+}
+
+.rd-commitment__body {
+  padding-top: 6px;
+  color: var(--rd-muted);
+  font-size: 11.5px;
+  line-height: 1.8;
+}
+
+/* Services: six services in three columns */
+
+.rd-services__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rd-service {
+  min-height: 360px;
+}
+
+.rd-service p {
+  max-width: 320px;
+}
+
+/* Project status */
+
+.rd-status {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-bottom: clamp(42px, 5vw, 70px);
+  border: 1px solid var(--rd-line);
+  background: var(--rd-line);
+}
+
+.rd-status__item {
+  display: grid;
+  gap: 8px;
+  padding: 22px 24px 24px;
+  background: var(--rd-bg);
+}
+
+.rd-status__number {
+  color: var(--rd-bronze);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.rd-status__label {
+  margin-top: 14px;
+  font-family: var(--rd-font-heading);
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.rd-status__note {
+  color: var(--rd-muted);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+/* Why choose us */
+
+.rd-why {
+  border-top: 1px solid var(--rd-line);
+  background: #13201a;
+}
+
+.rd-why__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--rd-line);
+}
+
+.rd-why__item {
+  padding: 30px 30px 34px 0;
+  border-bottom: 1px solid var(--rd-line);
+}
+
+.rd-why__item:not(:nth-child(3n + 1)) {
+  padding-left: 30px;
+  border-left: 1px solid var(--rd-line);
+}
+
+.rd-why__number {
+  display: block;
+  color: var(--rd-bronze);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.rd-why__item h3 {
+  margin-top: 34px;
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.rd-why__item p {
+  max-width: 300px;
+  margin-top: 10px;
+  color: var(--rd-muted);
+  font-size: 11.5px;
+  line-height: 1.75;
+}
+
+/* Process */
+
+.rd-process {
+  border-top: 1px solid var(--rd-line);
+  background: var(--rd-bg);
+}
+
+.rd-process__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rd-process__step {
+  position: relative;
+  padding-top: 26px;
+  border-top: 1px solid var(--rd-line);
+}
+
+.rd-process__dot {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rd-bronze);
+  box-shadow: 0 0 0 5px rgba(193, 161, 106, 0.14);
+}
+
+.rd-process__number {
+  display: block;
+  color: var(--rd-text);
+  font-family: var(--rd-font-heading);
+  font-size: clamp(30px, 3vw, 46px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.rd-process__step h3 {
+  margin-top: 22px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.rd-process__step p {
+  margin-top: 9px;
+  color: var(--rd-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* Contact */
+
+.rd-contact__phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+.rd-contact__phones a,
+.rd-contact__map {
+  transition: color 0.3s ease;
+}
+
+.rd-contact__phones a:hover {
+  color: var(--rd-bronze);
+}
+
+.rd-contact__map {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 16px;
+  color: var(--rd-bronze);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.rd-contact__map:hover {
+  color: var(--rd-text);
+}
+
+.rd-contact__panel-title {
+  max-width: 340px;
+}
+
+.rd-contact__panel-body {
+  margin-top: 16px;
+  color: var(--rd-muted);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+.rd-contact__panel .rd-button {
+  margin-top: 30px;
+}
+
+/* Footer */
+
+.rd-footer__intro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(36px, 4vw, 56px);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rd-line);
+}
+
+.rd-footer__name {
+  color: var(--rd-text);
+  font-family: var(--rd-font-heading);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.rd-footer__tagline {
+  color: var(--rd-muted);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: right;
+}
+
+@media (max-width: 1100px) {
+  .rd-process__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 44px;
+  }
+
+  .rd-commitment {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .rd-commitment .rd-kicker {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .rd-why__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rd-why__item,
+  .rd-why__item:not(:nth-child(3n + 1)) {
+    padding: 26px 24px 30px 0;
+    border-left: 0;
+  }
+
+  .rd-why__item:nth-child(even) {
+    padding-left: 24px;
+    border-left: 1px solid var(--rd-line);
+  }
+
+  .rd-process__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rd-footer__intro {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .rd-footer__tagline {
+    text-align: left;
+  }
+}
+
+@media (max-width: 700px) {
+  .rd-hero__content {
+    padding-top: 120px;
+  }
+
+  .rd-hero h1 > span {
+    font-size: clamp(34px, 10.4vw, 48px);
+  }
+
+  .rd-hero h1 > em {
+    font-size: clamp(16px, 4.6vw, 21px);
+  }
+
+  .rd-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: min(100%, 320px);
+    margin-inline: auto;
+  }
+
+  .rd-hero__actions .rd-button {
+    min-width: 0;
+  }
+
+  .rd-hero__foot {
+    display: none;
+  }
+
+  .rd-commitment {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .rd-status {
+    grid-template-columns: 1fr;
+  }
+
+  .rd-status__item {
+    padding: 18px 20px 20px;
+  }
+
+  .rd-why__grid,
+  .rd-process__list {
+    grid-template-columns: 1fr;
+  }
+
+  .rd-why__item,
+  .rd-why__item:not(:nth-child(3n + 1)),
+  .rd-why__item:nth-child(even) {
+    padding: 22px 0 24px;
+    border-left: 0;
+  }
+
+  .rd-why__item h3 {
+    margin-top: 18px;
+  }
+
+  .rd-process__list {
+    row-gap: 34px;
+  }
+
+  .rd-contact__map {
+    display: flex;
+    width: fit-content;
+    margin: 10px 0 0;
+  }
+}
+
+/* India photography: these are lighter, hazier city and interior shots than
+   the old stock set, so the service cards lift the image a little and the
+   featured residence shows its roofline. */
+.rd-page .rd-service__image {
+  filter: saturate(0.72) brightness(0.74) contrast(1.08);
+}
+
+.rd-page .rd-service:hover .rd-service__image {
+  filter: saturate(0.85) brightness(0.86) contrast(1.05);
+}
+
+.rd-page .rd-project__media img {
+  object-position: center 40%;
+}
+
+/* Bengaluru night hero: keep the lit city and towers in frame. */
+.rd-page .rd-hero__media img {
+  object-position: center 52%;
+}
+
+@media (max-width: 700px) {
+  .rd-page .rd-hero__media img {
+    object-position: 68% 50%;
+  }
+}
+
+/* About film inset: the film's final frame (wide), framed on the house. */
+.rd-page .about__inset img {
+  object-fit: cover;
+  object-position: 52% 50%;
+  filter: saturate(0.9) contrast(1.02) brightness(0.92);
+}
+
+/* Why Choose Us and Process: a photo for every point. */
+.rd-why__media,
+.rd-process__media {
+  overflow: hidden;
+  border: 1px solid var(--rd-line);
+  background: #1c2c25;
+}
+
+.rd-why__media {
+  height: clamp(170px, 16vw, 240px);
+  margin-bottom: 22px;
+}
+
+.rd-process__media {
+  aspect-ratio: 4 / 5;
+  margin-bottom: 24px;
+}
+
+.rd-why__media img,
+.rd-process__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.78) brightness(0.84) contrast(1.06);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s ease;
+}
+
+.rd-why__item:hover .rd-why__media img,
+.rd-process__step:hover .rd-process__media img {
+  transform: scale(1.04);
+  filter: saturate(0.9) brightness(0.92) contrast(1.04);
+}
+
+.rd-why__item {
+  padding-top: 30px;
+}
+
+.rd-why__item h3 {
+  margin-top: 14px;
+}
+
+.rd-process__step {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.rd-process__step .rd-process__dot {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .rd-process__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .rd-why__media {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ==========================================================================
+   Spacing pass: one content width, steadier rhythm, responsive fixes.
+   ========================================================================== */
+
+/* About: copy sits centred against the film, and the commitment follows
+   without a dead band. */
+@media (min-width: 1101px) {
+  .rd-about__grid {
+    align-items: center;
+  }
+
+  .rd-about__copy {
+    padding-top: 0;
+  }
+}
+
+.rd-commitment {
+  margin-top: clamp(56px, 6vw, 88px);
+}
+
+/* Services: three columns on desktop, two on tablet, one on phones. */
+@media (max-width: 900px) {
+  .rd-services__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .rd-services__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rd-service {
+    min-height: 300px;
+  }
+}
+
+/* Projects: the status cards, featured concept, comparison and index share
+   the same rhythm. */
+.rd-status {
+  margin-bottom: clamp(40px, 4.5vw, 64px);
+}
+
+.rd-compare {
+  margin-top: clamp(56px, 6vw, 88px);
+}
+
+.rd-work {
+  margin-top: clamp(56px, 6vw, 88px);
+}
+
+/* Footer: same top rhythm as the sections; the wordmark spans the content
+   width at every size instead of overflowing on phones. */
+.rd-footer {
+  padding-top: clamp(72px, 7.5vw, 112px);
+}
+
+.rd-page .rd-footer__wordmark {
+  font-size: min(22.4vw, 380px);
+  text-align: center;
+  transform: none;
+}
+
+@media (max-width: 700px) {
+  .rd-footer {
+    padding-top: 64px;
+  }
+
+  .rd-page .rd-footer__wordmark {
+    font-size: calc((100vw - 40px) / 4.05);
+  }
+}
+
+/* Why Choose Us: balanced gutters so the outer columns run flush to both
+   edges and all three images share one width. */
+@media (min-width: 901px) {
+  .rd-why__item:nth-child(3n + 1) {
+    padding-right: 40px;
+    padding-left: 0;
+  }
+
+  .rd-why__item:nth-child(3n + 2) {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .rd-why__item:nth-child(3n) {
+    padding-right: 0;
+    padding-left: 40px;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .rd-why__item:nth-child(odd) {
+    padding-right: 24px;
+    padding-left: 0;
+  }
+
+  .rd-why__item:nth-child(even) {
+    padding-right: 0;
+    padding-left: 24px;
+  }
+}
+
+/* Hero eyebrow: sits over bright city lights, so it gets its own dark glass
+   plate, a larger size and full-strength ivory text. */
+.rd-page .rd-hero__eyebrow {
+  margin-bottom: 6px;
+  padding: 9px 18px;
+  border: 1px solid rgba(193, 161, 106, 0.32);
+  border-radius: 999px;
+  background: rgba(19, 32, 26, 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: rgba(243, 240, 233, 0.94);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 700px) {
+  .rd-page .rd-hero__eyebrow {
+    padding: 8px 14px;
+    font-size: 8.5px;
+    letter-spacing: 0.18em;
+  }
+
+  .rd-page .rd-hero__eyebrow span {
+    display: none;
+  }
+}
+
+/* Featured concept: glass cards sit lower, straddling the image's bottom edge,
+   and the photo plays a slow cinematic push-in (1.5x) on hover. */
+@media (min-width: 901px) {
+  .rd-page .rd-project__feature {
+    margin-bottom: calc(clamp(40px, 3.6vw, 56px) + 18px);
+  }
+
+  .rd-page .rd-stats {
+    bottom: calc(-1 * clamp(40px, 3.6vw, 56px));
+  }
+}
+
+.rd-page .rd-project__media img {
+  transform-origin: 50% 44%;
+  transition:
+    transform 2.6s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.rd-page .rd-project__feature:hover .rd-project__media img {
+  transform: scale(1.5);
+  filter: saturate(0.92) contrast(1.1) brightness(0.9);
+}
+
+/* Letterbox bars slide in and the vignette deepens, like a film frame. */
+.rd-page .rd-project__media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(#0b1410, #0b1410) top / 100% 0 no-repeat,
+    linear-gradient(#0b1410, #0b1410) bottom / 100% 0 no-repeat,
+    radial-gradient(ellipse at 50% 46%, transparent 45%, rgba(6, 12, 9, 0.55) 100%);
+  opacity: 0.0001;
+  transition:
+    background-size 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rd-page .rd-project__feature:hover .rd-project__media::before {
+  background-size: 100% 7%, 100% 7%, auto;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-page .rd-project__feature:hover .rd-project__media img {
+    transform: scale(1.005);
+  }
+}
+
+/* Feature photo is now the full uncropped frame: keep the house in view. */
+.rd-page .rd-project__media img {
+  object-position: 50% 12%;
+  transform-origin: 40% 45%;
+}
+
+@media (max-width: 700px) {
+  .rd-page .rd-project__media img {
+    object-position: 40% 50%;
+    transform-origin: 40% 50%;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Our Commitment: cinematic editorial panel. A warm-lit architectural photo,
+   drafting-style corner marks, a masked headline reveal and three pillars.
+   -------------------------------------------------------------------------- */
+
+.rd-page .rd-commitment {
+  --rd-c-pad: clamp(28px, 4.4vw, 72px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.6fr);
+  align-items: end;
+  gap: clamp(32px, 5vw, 88px);
+  min-height: clamp(460px, 38vw, 600px);
+  margin-top: clamp(56px, 6vw, 88px);
+  padding: var(--rd-c-pad);
+  overflow: hidden;
+  border: 1px solid rgba(193, 161, 106, 0.2);
+  border-radius: 22px;
+  background: #101a16;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.35);
+}
+
+.rd-commitment__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.rd-commitment__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+  filter: saturate(0.95) contrast(1.08) brightness(0.9);
+  transform: scale(1.12);
+  transition:
+    transform 2.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rd-commitment.is-visible .rd-commitment__media img,
+.rd-commitment:not(.rd-reveal--ready) .rd-commitment__media img {
+  transform: scale(1.02);
+}
+
+.rd-page .rd-commitment:hover .rd-commitment__media img {
+  transform: scale(1.07);
+  filter: saturate(1) contrast(1.1) brightness(0.8);
+}
+
+/* Dark veil from the copy side, so the photo glows on the right. */
+.rd-commitment__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(12, 20, 17, 0.96) 0%, rgba(12, 20, 17, 0.8) 36%, rgba(12, 20, 17, 0.22) 68%, rgba(12, 20, 17, 0.45) 100%),
+    linear-gradient(0deg, rgba(12, 20, 17, 0.8) 0%, transparent 42%),
+    radial-gradient(ellipse 70% 60% at 78% 40%, rgba(193, 161, 106, 0.16), transparent 70%);
+}
+
+/* Drafting corner marks. */
+.rd-commitment__marks {
+  position: absolute;
+  inset: 18px;
+  z-index: -1;
+  pointer-events: none;
+  --m: rgba(193, 161, 106, 0.75);
+  background:
+    linear-gradient(var(--m), var(--m)) top left / 22px 1px,
+    linear-gradient(var(--m), var(--m)) top left / 1px 22px,
+    linear-gradient(var(--m), var(--m)) top right / 22px 1px,
+    linear-gradient(var(--m), var(--m)) top right / 1px 22px,
+    linear-gradient(var(--m), var(--m)) bottom left / 22px 1px,
+    linear-gradient(var(--m), var(--m)) bottom left / 1px 22px,
+    linear-gradient(var(--m), var(--m)) bottom right / 22px 1px,
+    linear-gradient(var(--m), var(--m)) bottom right / 1px 22px;
+  background-repeat: no-repeat;
+  opacity: 0.85;
+}
+
+.rd-commitment__copy {
+  max-width: 900px;
+}
+
+.rd-commitment__kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 clamp(20px, 2.4vw, 32px);
+  color: var(--rd-bronze);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.rd-commitment__kicker::before {
+  content: '';
+  width: 44px;
+  height: 1px;
+  background: var(--rd-bronze);
+}
+
+.rd-page .rd-commitment__title {
+  margin: 0;
+  font-family: var(--rd-font-heading);
+  font-size: clamp(38px, 3.9vw, 68px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: var(--rd-text, #f3f0e9);
+}
+
+.rd-commitment__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.rd-commitment__line > * {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rd-commitment__line:nth-child(2) > * {
+  transition-delay: 0.14s;
+}
+
+.rd-commitment.is-visible .rd-commitment__line > *,
+.rd-commitment:not(.rd-reveal--ready) .rd-commitment__line > * {
+  transform: translateY(0);
+}
+
+.rd-page .rd-commitment__title em {
+  font-style: normal;
+  background: linear-gradient(100deg, #9c7c45 0%, #e2c58d 45%, #c1a16a 70%, #8f7040 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rd-page .rd-commitment__body {
+  max-width: 440px;
+  margin: clamp(20px, 2.2vw, 30px) 0 0;
+  padding: 0;
+  color: rgba(243, 240, 233, 0.72);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Pillars: a frosted index card on the photo side. */
+.rd-commitment__pillars {
+  margin: 0;
+  padding: 10px 26px;
+  list-style: none;
+  border: 1px solid rgba(243, 240, 233, 0.16);
+  border-radius: 18px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 60%, rgba(10, 18, 15, 0.3));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 24px 50px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+
+.rd-commitment__pillars li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 18px 0;
+  color: #f3f0e9;
+  font-family: var(--rd-font-heading);
+  font-size: clamp(15px, 1.15vw, 18px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  transform: translateX(18px);
+  transition:
+    opacity 0.9s var(--rd-ease),
+    transform 0.9s var(--rd-ease),
+    color 0.4s ease;
+  transition-delay: calc(0.35s + var(--rd-i) * 0.12s), calc(0.35s + var(--rd-i) * 0.12s), 0s;
+}
+
+.rd-commitment__pillars li + li {
+  border-top: 1px solid rgba(243, 240, 233, 0.12);
+}
+
+.rd-commitment__pillars li span {
+  flex: 0 0 24px;
+  font-variant-numeric: tabular-nums;
+  color: var(--rd-bronze);
+  font-family: var(--rd-font-body, inherit);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.rd-commitment.is-visible .rd-commitment__pillars li,
+.rd-commitment:not(.rd-reveal--ready) .rd-commitment__pillars li {
+  opacity: 1;
+  transform: none;
+}
+
+.rd-commitment__pillars li:hover {
+  color: #e2c58d;
+}
+
+@media (max-width: 1100px) {
+  .rd-page .rd-commitment {
+    grid-template-columns: 1fr;
+    align-items: start;
+    min-height: 0;
+    padding-top: clamp(120px, 22vw, 200px);
+  }
+
+  .rd-commitment__media::after {
+    background:
+      linear-gradient(0deg, rgba(12, 20, 17, 0.97) 0%, rgba(12, 20, 17, 0.86) 52%, rgba(12, 20, 17, 0.3) 100%),
+      radial-gradient(ellipse 80% 50% at 60% 10%, rgba(193, 161, 106, 0.14), transparent 70%);
+  }
+
+  .rd-commitment__pillars {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 700px) {
+  .rd-page .rd-commitment {
+    --rd-c-pad: 22px;
+    gap: 28px;
+    padding-top: 150px;
+    border-radius: 18px;
+  }
+
+  .rd-commitment__marks {
+    inset: 12px;
+  }
+
+  .rd-page .rd-commitment__title {
+    font-size: clamp(30px, 8.6vw, 40px);
+  }
+
+  .rd-commitment__pillars {
+    padding: 4px 18px;
+  }
+
+  .rd-commitment__pillars li {
+    padding: 15px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-commitment__line > *,
+  .rd-commitment__pillars li,
+  .rd-commitment__media img {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Contact: dark-styled location map with phone and email cards.
+   -------------------------------------------------------------------------- */
+
+.rd-page .rd-contact__grid--map {
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+  gap: clamp(18px, 2vw, 28px);
+  align-items: stretch;
+}
+
+.rd-contact__mapcard {
+  position: relative;
+  min-height: clamp(420px, 36vw, 560px);
+  overflow: hidden;
+  border: 1px solid rgba(193, 161, 106, 0.22);
+  border-radius: 22px;
+  background: #13201b;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3);
+}
+
+/* Google's map, re-toned to the site palette. */
+.rd-contact__mapframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(1) invert(0.92) contrast(0.92) brightness(0.92);
+}
+
+.rd-contact__maptint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 45% 45% at 50% 50%, transparent 40%, rgba(15, 25, 21, 0.55) 100%),
+    linear-gradient(180deg, rgba(15, 25, 21, 0.7) 0%, rgba(23, 37, 31, 0.08) 30%, rgba(23, 37, 31, 0.08) 80%, rgba(15, 25, 21, 0.35) 100%);
+  mix-blend-mode: normal;
+}
+
+.rd-contact__maptint::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #1f3a2e;
+  mix-blend-mode: color;
+  opacity: 0.85;
+}
+
+.rd-contact__mapbar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 18px;
+  border: 1px solid rgba(243, 240, 233, 0.16);
+  border-radius: 999px;
+  background: rgba(17, 29, 24, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 34px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.rd-contact__mapplace {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #f3f0e9;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.rd-contact__mapplace svg {
+  color: var(--rd-bronze);
+}
+
+.rd-contact__mapbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--rd-bronze);
+  color: #17251f;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.rd-contact__mapbtn:hover {
+  background: #d8bb84;
+  transform: translateY(-1px);
+}
+
+.rd-contact__side {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: clamp(18px, 2vw, 28px);
+}
+
+.rd-contact__card {
+  position: relative;
+  padding: 26px 26px 22px;
+  border: 1px solid rgba(243, 240, 233, 0.12);
+  border-radius: 20px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015) 60%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.4s ease;
+}
+
+.rd-contact__card:hover {
+  border-color: rgba(193, 161, 106, 0.45);
+}
+
+.rd-contact__icon {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(193, 161, 106, 0.4);
+  border-radius: 50%;
+  color: var(--rd-bronze);
+}
+
+.rd-contact__label {
+  margin: 0 0 16px;
+  color: var(--rd-bronze);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.rd-contact__values {
+  display: grid;
+}
+
+.rd-contact__values a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  color: #f3f0e9;
+  font-family: var(--rd-font-heading);
+  font-size: clamp(17px, 1.45vw, 22px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.3s ease;
+}
+
+.rd-contact__values a + a {
+  border-top: 1px solid rgba(243, 240, 233, 0.1);
+}
+
+.rd-contact__values a svg {
+  flex: 0 0 auto;
+  color: rgba(243, 240, 233, 0.45);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.rd-contact__values a:hover {
+  color: #e2c58d;
+}
+
+.rd-contact__values a:hover svg {
+  color: var(--rd-bronze);
+  transform: translate(2px, -2px);
+}
+
+.rd-contact__cta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 26px;
+  border: 1px solid rgba(193, 161, 106, 0.28);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 80% 70% at 100% 0%, rgba(193, 161, 106, 0.16), transparent 70%),
+    rgba(255, 255, 255, 0.02);
+}
+
+.rd-contact__cta p {
+  margin: 0;
+  color: #f3f0e9;
+  font-family: var(--rd-font-heading);
+  font-size: clamp(18px, 1.5vw, 23px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.rd-contact__cta .rd-button {
+  width: 100%;
+}
+
+@media (max-width: 1100px) {
+  .rd-page .rd-contact__grid--map {
+    grid-template-columns: 1fr;
+  }
+
+  .rd-contact__side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  .rd-contact__cta {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .rd-contact__mapcard {
+    min-height: 340px;
+    border-radius: 18px;
+  }
+
+  .rd-contact__mapbar {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    padding-left: 14px;
+  }
+
+  .rd-contact__mapplace {
+    font-size: 12px;
+  }
+
+  .rd-contact__mapbtn {
+    padding: 10px 14px;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .rd-contact__side {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rd-contact__mapplace,
+.rd-contact__mapbtn {
+  white-space: nowrap;
+}
+
+/* Gold pin over the map's own (desaturated) marker, with a soft pulse. */
+.rd-contact__pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30px;
+  height: 40px;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+}
+
+.rd-contact__pin svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rd-contact__pin path {
+  fill: var(--rd-bronze);
+}
+
+.rd-contact__pin circle {
+  fill: #17251f;
+}
+
+.rd-contact__pin::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: rgba(193, 161, 106, 0.45);
+  animation: rd-pin-pulse 2.4s ease-out infinite;
+  z-index: -1;
+}
+
+@keyframes rd-pin-pulse {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(4.2); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-contact__pin::after { animation: none; opacity: 0.5; }
+}
+
+@media (max-width: 380px) {
+  .rd-contact__mapplace { font-size: 11px; }
+  .rd-contact__mapbtn { padding: 9px 12px; letter-spacing: 0.08em; }
+}
+
+/* The map is a fixed view (so the gold pin stays on the location);
+   clicking anywhere on it opens Google Maps.
+   Mobile fix: some mobile browsers (notably iOS Safari) don't resolve the
+   iframe's percentage height and fall back to the 150px iframe default, so
+   Google draws the map in a thin strip at the top. Give the frame an
+   explicit size that never depends on that percentage. */
+.rd-contact__mapframe {
+  display: block;
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .rd-contact__mapcard {
+    height: 340px;
+  }
+
+  .rd-contact__mapframe {
+    height: 340px;
+    min-height: 340px;
+  }
+}
+
+.rd-contact__mapbar {
+  z-index: 2;
+}
+
+/* <picture> wrappers (AVIF + WebP fallback) must not change layout: the img
+   keeps sizing against its original parent. */
+.rd-page picture {
+  display: contents;
+}
+
+/* ------------------------------------------------------------------------
+   Footer wordmark under construction (BuildWordmark.jsx).
+   Each letter rises course by course as brickwork inside scaffolding, a
+   worker rides the scaffold plank up, then the letter gets its plaster
+   finish and the scaffold is struck. Sizes are in em so everything scales
+   with the wordmark. Timeline per letter: start = --i * 0.5s + 0.4s.
+   ------------------------------------------------------------------------ */
+.rd-page .rd-build {
+  --build: 2.8s;
+  --bronze: #c1a16a;
+  position: relative;
+  isolation: isolate;
+  padding-top: 0.34em;
+}
+
+.rd-build__letter {
+  --start: calc(var(--i) * 0.5s + 0.4s);
+  --done: calc(var(--start) + var(--build));
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+}
+
+/* Brickwork: the raw wall, textured with courses and staggered joints. */
+.rd-build__wall {
+  display: inline-block;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-color: #e9e1d1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Crect width='40' height='20' fill='%23ece4d4'/%3E%3Crect x='1' y='1' width='18' height='8' fill='%23e3d6bf'/%3E%3Crect x='21' y='11' width='18' height='8' fill='%23e6dac4'/%3E%3Cpath d='M0 9.6H40M0 19.6H40M20 0v9.6M0 10v10M40 10v10' stroke='%23a8916c' stroke-width='1.2'/%3E%3C/svg%3E");
+  /* Small bricks: about 1/14 of the letter width each. */
+  background-size: 0.07em 0.035em;
+  background-position: 0 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Smooth plaster finish laid over the brickwork once the letter is up. */
+.rd-build__finish {
+  position: absolute;
+  inset: 0;
+  color: var(--rd-text);
+  pointer-events: none;
+}
+
+.rd-build__scaffold,
+.rd-build__rider,
+.rd-build__ground,
+.rd-build__walker,
+.rd-build__plank {
+  display: none;
+}
+
+/* Rider: rises with the wall. Static state = standing on the finished top. */
+.rd-build__rider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 0.02em);
+  z-index: 2;
+  display: block;
+  height: 0;
+  pointer-events: none;
+}
+
+.rd-build__crew {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  bottom: 0;
+  transform: translateX(-50%);
+}
+
+.rd-build__worker {
+  display: block;
+  width: auto;
+  height: max(11px, 0.088em);
+  overflow: visible;
+}
+
+.rd-build__worker {
+  --flip: 1;
+  transform: scaleX(var(--flip));
+  transform-origin: 50% 100%;
+}
+
+.rd-build__worker.is-flipped {
+  --flip: -1;
+}
+
+.rd-build__worker * {
+  transform-box: view-box;
+}
+
+.rd-build__leg,
+.rd-build__arm,
+.rd-build__boot,
+.rd-build__brim,
+.rd-build__strip,
+.rd-build__handle,
+.rd-build__cable {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.rd-build__leg { stroke: #46698c; stroke-width: 2.6; }
+.rd-build__leg--l { transform-origin: 8.4px 21.5px; }
+.rd-build__leg--r { transform-origin: 11.6px 21.5px; }
+.rd-build__boot { stroke: #7a5634; stroke-width: 2.2; }
+.rd-build__vest { fill: #e8892b; }
+.rd-build__strip { stroke: #f7e6a6; stroke-width: 1.3; }
+.rd-build__arm { stroke: #c98e62; stroke-width: 2.1; }
+.rd-build__skin { fill: #c98e62; }
+.rd-build__hat { fill: #f0c04f; }
+.rd-build__brim { stroke: #dca73a; stroke-width: 1.6; }
+.rd-build__handle { stroke: #8a5a33; stroke-width: 1.3; }
+.rd-build__metal { fill: #cfd6d4; }
+.rd-build__brick { fill: #b65a3c; }
+.rd-build__flag { fill: var(--bronze, #c1a16a); }
+.rd-build__tool-arm { transform-origin: 13px 13px; }
+
+/* Tower crane standing behind the letters. */
+.rd-build__crane {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 0;
+  width: 1.3em;
+  height: calc(1.3em * 330 / 420);
+  opacity: 0.7;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.rd-build__crane * {
+  transform-box: view-box;
+}
+
+.rd-build__crane-steel path {
+  fill: none;
+  stroke: var(--bronze, #c1a16a);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.rd-build__crane-steel .rd-build__lattice { stroke-width: 1.6; opacity: 0.8; }
+.rd-build__crane-steel .rd-build__tie { stroke-width: 1.4; opacity: 0.7; }
+.rd-build__weight { fill: var(--bronze, #c1a16a); }
+.rd-build__cab { fill: #2a3d34; stroke: var(--bronze, #c1a16a); stroke-width: 2; }
+.rd-build__cable { stroke: var(--bronze, #c1a16a); stroke-width: 1.4; }
+.rd-build__beam { fill: #e8892b; }
+.rd-build__beacon { fill: #ff6a3d; }
+
+.rd-build__trolley {
+  transform: translateX(150px);
+}
+
+.rd-build__hang {
+  transform-origin: 0 71px;
+}
+
+/* ---- Armed: hidden, waiting to scroll into view ---- */
+.rd-build--armed .rd-build__wall,
+.rd-build--building .rd-build__wall {
+  clip-path: inset(100% -0.2em -0.1em -0.2em);
+}
+
+.rd-build--armed .rd-build__finish,
+.rd-build--building .rd-build__finish {
+  opacity: 0;
+}
+
+.rd-build--armed .rd-build__rider,
+.rd-build--building .rd-build__rider {
+  bottom: 0;
+}
+
+.rd-build--armed .rd-build__crane {
+  opacity: 0;
+  transform: translateY(12%);
+}
+
+.rd-build--armed .rd-build__crew {
+  opacity: 0;
+}
+
+/* ---- Building ---- */
+.rd-build--building .rd-build__wall {
+  animation: rdBuildRise var(--build) linear var(--start) both;
+}
+
+.rd-build--building .rd-build__finish {
+  animation: rdBuildFade 0.9s linear var(--done) both;
+}
+
+.rd-build--building .rd-build__scaffold {
+  position: absolute;
+  inset: 0 -0.035em -0.01em;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(193, 161, 106, 0.75) 0 1.5px, transparent 1.5px 0.16em),
+    repeating-linear-gradient(180deg, rgba(193, 161, 106, 0.55) 0 1px, transparent 1px 0.12em),
+    repeating-linear-gradient(56deg, transparent 0 0.1em, rgba(193, 161, 106, 0.22) 0.1em calc(0.1em + 1px), transparent calc(0.1em + 1px) 0.2em);
+  clip-path: inset(100% 0 0 0);
+  animation:
+    rdBuildScaffold calc(var(--build) * 0.8) linear calc(var(--start) - 0.35s) both,
+    rdBuildStrike 0.8s linear calc(var(--done) + 0.5s) forwards;
+}
+
+.rd-build--building .rd-build__rider {
+  animation: rdBuildRide var(--build) linear var(--start) both;
+}
+
+.rd-build--building .rd-build__plank {
+  position: absolute;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: -0.012em;
+  display: block;
+  height: max(2px, 0.012em);
+  border-radius: 1px;
+  background: #b98d4c;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  animation:
+    rdBuildFade 0.4s linear calc(var(--start) - 0.1s) both,
+    rdBuildStrike 0.6s linear calc(var(--done) + 0.4s) forwards;
+}
+
+.rd-build--building .rd-build__crew {
+  animation:
+    rdBuildFade 0.4s linear calc(var(--start) - 0.1s) both,
+    rdBuildPace 1.4s linear var(--start) 2 alternate;
+}
+
+.rd-build--building .rd-build__crane {
+  animation: rdBuildCraneIn 1.1s var(--rd-linear) 0.1s both;
+}
+
+.rd-build--building .rd-build__trolley {
+  animation: rdBuildTrolley 7s linear 0.4s infinite alternate;
+}
+
+.rd-build--building .rd-build__hang {
+  animation: rdBuildSway 3.5s linear infinite alternate;
+}
+
+.rd-build--building .rd-build__beacon {
+  animation: rdBuildBlink 1.4s steps(2, jump-none) infinite;
+}
+
+/* Tools keep working after the build (subtle idle life). */
+.rd-build--building .rd-build__worker--hammer .rd-build__tool-arm {
+  animation: rdBuildHammer 1.6s linear infinite;
+}
+
+.rd-build--building .rd-build__worker--trowel .rd-build__tool-arm {
+  animation: rdBuildTrowel 1.2s linear infinite alternate;
+}
+
+.rd-build--building .rd-build__worker--wave .rd-build__tool-arm {
+  animation: rdBuildWave 1.1s linear infinite alternate;
+}
+
+.rd-build--building .rd-build__worker--carry .rd-build__leg--l {
+  animation: rdBuildStep 0.35s linear 8 alternate;
+  animation-delay: var(--start);
+}
+
+.rd-build--building .rd-build__worker--carry .rd-build__leg--r {
+  animation: rdBuildStep 0.35s linear 8 alternate-reverse;
+  animation-delay: var(--start);
+}
+
+/* Ground line + a worker wheeling bricks across the site. */
+.rd-build--building .rd-build__ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.015em;
+  z-index: 2;
+  display: block;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, rgba(193, 161, 106, 0.6) 0 10px, transparent 10px 16px);
+  animation:
+    rdBuildFade 0.6s linear 0.2s both,
+    rdBuildStrike 1s linear 6.8s forwards;
+}
+
+.rd-build--building .rd-build__walker {
+  position: absolute;
+  left: 0;
+  bottom: -0.015em;
+  z-index: 3;
+  display: block;
+  animation: rdBuildWalk 7.5s linear 0.3s both;
+}
+
+.rd-build--building .rd-build__walker .rd-build__leg--l {
+  animation: rdBuildStep 0.32s linear infinite alternate;
+}
+
+.rd-build--building .rd-build__walker .rd-build__leg--r {
+  animation: rdBuildStep 0.32s linear infinite alternate-reverse;
+}
+
+@keyframes rdBuildRise {
+  from { clip-path: inset(100% -0.2em -0.1em -0.2em); }
+  to { clip-path: inset(-0.2em -0.2em -0.1em -0.2em); }
+}
+
+@keyframes rdBuildScaffold {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(-0.04em 0 0 0); }
+}
+
+@keyframes rdBuildRide {
+  from { bottom: 0; }
+  to { bottom: calc(100% - 0.02em); }
+}
+
+@keyframes rdBuildFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rdBuildStrike {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes rdBuildPace {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(calc(-50% + 0.08em)); }
+}
+
+@keyframes rdBuildCraneIn {
+  from { opacity: 0; transform: translateY(12%); }
+  to { opacity: 0.7; transform: none; }
+}
+
+@keyframes rdBuildTrolley {
+  from { transform: translateX(70px); }
+  to { transform: translateX(250px); }
+}
+
+@keyframes rdBuildSway {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+
+@keyframes rdBuildBlink {
+  0% { opacity: 1; }
+  100% { opacity: 0.15; }
+}
+
+@keyframes rdBuildHammer {
+  0%, 40% { transform: rotate(-60deg); }
+  52% { transform: rotate(18deg); }
+  64% { transform: rotate(-40deg); }
+  74% { transform: rotate(18deg); }
+  100% { transform: rotate(-60deg); }
+}
+
+@keyframes rdBuildTrowel {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(22deg); }
+}
+
+@keyframes rdBuildWave {
+  from { transform: rotate(-38deg); }
+  to { transform: rotate(-4deg); }
+}
+
+@keyframes rdBuildStep {
+  from { transform: rotate(-16deg); }
+  to { transform: rotate(16deg); }
+}
+
+@keyframes rdBuildWalk {
+  0% { opacity: 0; left: -0.1em; }
+  6% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { opacity: 0; left: 100%; }
+}
+
+@media (max-width: 700px) {
+  .rd-page .rd-build {
+    padding-top: 0.4em;
+  }
+}
+
+/* Map bar on narrow phones: the place name may shrink (ellipsis) but the
+   directions button never pushes past the bar's edge. */
+.rd-contact__mapplace {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.rd-contact__mapplace svg {
+  flex: 0 0 auto;
+}
+
+.rd-contact__mapname {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rd-contact__mapbtn {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 420px) {
+  .rd-contact__mapbar {
+    gap: 8px;
+    padding: 7px 7px 7px 12px;
+  }
+
+  .rd-contact__mapplace {
+    gap: 7px;
+    font-size: 11.5px;
+  }
+
+  .rd-contact__mapbtn {
+    gap: 6px;
+    padding: 9px 12px;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* ---- Build scene v2: second crew member, site vehicles, finale ---- */
+.rd-build__back-arm { transform-origin: 7px 13px; }
+.rd-build__hatg { transform-origin: 10px 7px; }
+
+/* The second worker on each letter paces the other way. */
+.rd-build--building .rd-build__crew--1 {
+  animation:
+    rdBuildFade 0.4s linear calc(var(--start) + 0.1s) both,
+    rdBuildPaceBack 0.7s linear var(--start) 4 alternate;
+}
+
+@keyframes rdBuildPaceBack {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(calc(-50% - 0.07em)); }
+}
+
+/* Ground-level site: vehicles and wheelbarrow workers in front of the walls. */
+.rd-build__site {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.015em;
+  z-index: 3;
+  height: 0;
+  pointer-events: none;
+}
+
+.rd-build__drive {
+  position: absolute;
+  bottom: 0;
+  display: none;
+}
+
+.rd-build--building .rd-build__drive {
+  display: block;
+}
+
+.rd-build--building .rd-build__site .rd-build__walker {
+  bottom: 0;
+}
+
+.rd-build--building .rd-build__walker--2 {
+  animation: rdBuildWalkBack 6.5s linear 1.6s both;
+}
+
+@keyframes rdBuildWalkBack {
+  0% { opacity: 0; left: 100%; }
+  6% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { opacity: 0; left: -0.1em; }
+}
+
+.rd-build__vehicle {
+  display: block;
+  width: auto;
+  height: max(15px, 0.105em);
+  overflow: visible;
+}
+
+.rd-build__vehicle * {
+  transform-box: view-box;
+}
+
+.rd-build__chassis { fill: #2a2c2a; }
+.rd-build__drum-body { fill: #dcdfd9; stroke: #17251f; stroke-width: 1.2; }
+.rd-build__drum-stripe {
+  fill: none;
+  stroke: #e8892b;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 7 5;
+}
+.rd-build__chute { fill: none; stroke: #8a8f8c; stroke-width: 2.4; stroke-linecap: round; }
+.rd-build__cab-body { fill: #f0c04f; stroke: #17251f; stroke-width: 1.2; stroke-linejoin: round; }
+.rd-build__window { fill: #9cc3d5; }
+.rd-build__tyre { fill: #1d1f1e; }
+.rd-build__hub { fill: #9aa0a0; }
+.rd-build__spoke { stroke: #3a3d3c; stroke-width: 1.4; }
+.rd-build__bed-body { fill: #e8892b; stroke: #17251f; stroke-width: 1.2; stroke-linejoin: round; }
+.rd-build__bed-load { fill: #b65a3c; }
+.rd-build__track { fill: #2b2d2c; }
+.rd-build__arm-steel { fill: none; stroke: #f0c04f; stroke-width: 5; stroke-linecap: round; }
+.rd-build__bucket-body { fill: #d9a53a; stroke: #17251f; stroke-width: 1; }
+
+.rd-build__wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.rd-build__dump {
+  transform: scaleX(-1); /* drives in from the right, cab first */
+}
+
+.rd-build__bed { transform-origin: 10px 38px; }
+.rd-build__boom { transform-origin: 58px 36px; }
+.rd-build__stick { transform-origin: 80px 14px; }
+.rd-build__bucket { transform-origin: 96px 36px; }
+
+/* Cement mixer: drives in from the left, stops to pour, drives off right. */
+
+
+.rd-build--building .rd-build__drum-stripe {
+  animation: rdDrum 0.9s linear infinite;
+}
+
+
+
+@keyframes rdDrum {
+  to { stroke-dashoffset: -24; }
+}
+
+/* Dump truck: comes in from the right, tips its bricks, reverses out. */
+
+
+
+
+
+
+/* Excavator: rolls in under V/I, digs, backs away at the end. */
+
+.rd-build--building .rd-build__excavator {
+  height: max(16px, 0.115em);
+}
+
+.rd-build--building .rd-build__boom {
+  animation: rdBoom 2.2s linear infinite;
+}
+
+.rd-build--building .rd-build__stick {
+  animation: rdStick 2.2s linear infinite;
+}
+
+.rd-build--building .rd-build__bucket {
+  animation: rdBucket 2.2s linear infinite;
+}
+
+
+@keyframes rdBoom {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@keyframes rdStick {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(16deg); }
+}
+
+@keyframes rdBucket {
+  0%, 100% { transform: rotate(-30deg); }
+  55% { transform: rotate(25deg); }
+}
+
+/* ---- Finale: the word is finished, every worker celebrates differently ---- */
+/* Stop the building moves (same specificity as the job rules, declared later). */
+.rd-build__letter.is-finale .rd-build__worker .rd-build__tool-arm,
+.rd-build__letter.is-finale .rd-build__worker .rd-build__back-arm,
+.rd-build__letter.is-finale .rd-build__worker .rd-build__leg,
+.rd-build__letter.is-finale .rd-build__rider .rd-build__worker {
+  animation: none;
+}
+
+.rd-build__letter.is-finale .rd-build__worker--end-cheer {
+  animation: rdEndBounce 0.6s linear calc(var(--wd) * -1) infinite alternate;
+}
+.rd-build__letter.is-finale .rd-build__worker--end-cheer .rd-build__tool-arm {
+  animation: rdEndPumpR 0.6s linear calc(var(--wd) * -1) infinite alternate;
+}
+.rd-build__letter.is-finale .rd-build__worker--end-cheer .rd-build__back-arm {
+  animation: rdEndPumpL 0.6s linear calc(var(--wd) * -1) infinite alternate;
+}
+
+.rd-build__letter.is-finale .rd-build__worker--end-wave .rd-build__tool-arm {
+  animation: rdEndWave 0.45s linear calc(var(--wd) * -1) infinite alternate;
+}
+
+.rd-build__letter.is-finale .rd-build__worker--end-jump {
+  animation: rdEndJump 1s linear calc(var(--wd) * -1) infinite;
+}
+.rd-build__letter.is-finale .rd-build__worker--end-jump .rd-build__tool-arm {
+  transform: rotate(-150deg);
+}
+.rd-build__letter.is-finale .rd-build__worker--end-jump .rd-build__back-arm {
+  transform: rotate(160deg);
+}
+
+.rd-build__letter.is-finale .rd-build__worker--end-thumbs {
+  animation: rdEndBounce 0.9s linear calc(var(--wd) * -1) infinite alternate;
+}
+.rd-build__letter.is-finale .rd-build__worker--end-thumbs .rd-build__tool-arm {
+  transform: rotate(-95deg);
+}
+
+.rd-build__letter.is-finale .rd-build__worker--end-dance {
+  animation: rdEndDance 0.8s linear calc(var(--wd) * -1) infinite alternate;
+}
+.rd-build__letter.is-finale .rd-build__worker--end-dance .rd-build__tool-arm {
+  animation: rdEndPumpR 0.4s linear calc(var(--wd) * -1) infinite alternate;
+}
+.rd-build__letter.is-finale .rd-build__worker--end-dance .rd-build__leg--l {
+  animation: rdBuildStep 0.4s linear infinite alternate;
+}
+.rd-build__letter.is-finale .rd-build__worker--end-dance .rd-build__leg--r {
+  animation: rdBuildStep 0.4s linear infinite alternate-reverse;
+}
+
+.rd-build__letter.is-finale .rd-build__worker--end-hat .rd-build__tool-arm {
+  animation: rdEndHatArm 1.6s linear calc(var(--wd) * -1) infinite;
+}
+.rd-build__letter.is-finale .rd-build__worker--end-hat .rd-build__hatg {
+  animation: rdEndHat 1.6s linear calc(var(--wd) * -1) infinite;
+}
+
+@keyframes rdEndBounce {
+  from { transform: scaleX(var(--flip)) translateY(0); }
+  to { transform: scaleX(var(--flip)) translateY(-8%); }
+}
+
+@keyframes rdEndJump {
+  0%, 100% { transform: scaleX(var(--flip)) translateY(0) scaleY(1); }
+  12% { transform: scaleX(var(--flip)) translateY(0) scaleY(0.86); }
+  40% { transform: scaleX(var(--flip)) translateY(-38%) scaleY(1.04); }
+  70% { transform: scaleX(var(--flip)) translateY(0) scaleY(1); }
+}
+
+@keyframes rdEndDance {
+  from { transform: scaleX(var(--flip)) rotate(-9deg); }
+  to { transform: scaleX(var(--flip)) rotate(9deg); }
+}
+
+@keyframes rdEndPumpR {
+  from { transform: rotate(-120deg); }
+  to { transform: rotate(-165deg); }
+}
+
+@keyframes rdEndPumpL {
+  from { transform: rotate(130deg); }
+  to { transform: rotate(175deg); }
+}
+
+@keyframes rdEndWave {
+  from { transform: rotate(-115deg); }
+  to { transform: rotate(-165deg); }
+}
+
+@keyframes rdEndHatArm {
+  0%, 15%, 85%, 100% { transform: rotate(0deg); }
+  35%, 65% { transform: rotate(-150deg); }
+}
+
+@keyframes rdEndHat {
+  0%, 25%, 75%, 100% { transform: none; }
+  40%, 60% { transform: translateY(-3.5px) rotate(-18deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-build__drive { display: none !important; }
+}
+
+/* ---- Descent: after celebrating, one worker per letter comes down ----
+   --down = when (after the finale starts) this letter's worker sets off. */
+.rd-build__letter {
+  --down: 0s;
+}
+
+.rd-build__gear {
+  display: none;
+}
+
+.rd-build__letter.is-finale .rd-build__gear {
+  position: absolute;
+  top: 0;
+  left: calc(var(--x) * 100%);
+  display: block;
+  transform-origin: 50% 0;
+  transform: translateX(-50%) scaleY(0);
+}
+
+/* Rope thrown down from the top, then the worker slides down it. */
+.rd-build__letter.is-finale .rd-build__gear--rope {
+  width: max(1.5px, 0.005em);
+  height: 0.7em;
+  background: repeating-linear-gradient(180deg, #a9824a 0 4px, #c9a46a 4px 7px);
+  animation: rdGearDrop 0.5s linear var(--down) forwards;
+}
+
+.rd-build__letter.is-finale .rd-build__crew.rd-build__crew--rope {
+  animation: rdRopeSlide 1.6s linear calc(var(--down) + 0.6s) forwards;
+}
+
+.rd-build__letter.is-finale .rd-build__crew--rope .rd-build__tool-arm {
+  animation: rdHoldR 0.3s linear calc(var(--down) + 0.3s) forwards;
+}
+
+.rd-build__letter.is-finale .rd-build__crew--rope .rd-build__back-arm {
+  animation: rdHoldL 0.3s linear calc(var(--down) + 0.3s) forwards;
+}
+
+/* Ladder lowered into place, then the worker climbs down rung by rung. */
+.rd-build__letter.is-finale .rd-build__gear--ladder {
+  --rung: max(5px, 0.028em);
+  width: max(9px, 0.042em);
+  height: 0.7em;
+  background:
+    linear-gradient(90deg, #c98d3f 0 1.5px, transparent 1.5px calc(100% - 1.5px), #c98d3f calc(100% - 1.5px)),
+    repeating-linear-gradient(180deg, transparent 0 var(--rung), #c98d3f var(--rung) calc(var(--rung) + 1.5px));
+  animation: rdGearDrop 0.7s linear var(--down) forwards;
+}
+
+.rd-build__letter.is-finale .rd-build__crew.rd-build__crew--ladder {
+  animation: rdLadderDown 2.8s linear calc(var(--down) + 0.8s) forwards;
+}
+
+.rd-build__letter.is-finale .rd-build__crew--ladder .rd-build__leg--l {
+  animation: rdBuildStep 0.18s linear calc(var(--down) + 0.8s) 16 alternate;
+}
+
+.rd-build__letter.is-finale .rd-build__crew--ladder .rd-build__leg--r {
+  animation: rdBuildStep 0.18s linear calc(var(--down) + 0.8s) 16 alternate-reverse;
+}
+
+.rd-build__letter.is-finale .rd-build__crew--ladder .rd-build__tool-arm {
+  animation: rdHoldR 0.3s linear calc(var(--down) + 0.6s) forwards;
+}
+
+/* Bungee off the end of the T's bar: leap, flip head-down, bounce, hang and wave. */
+.rd-build__letter.is-finale .rd-build__gear--bungee {
+  width: max(1.5px, 0.006em);
+  height: 0.6em;
+  background: #e8892b;
+  animation: rdCord 4.6s linear var(--down) forwards;
+}
+
+.rd-build__letter.is-finale .rd-build__crew.rd-build__crew--bungee {
+  transform-origin: 50% 100%;
+  animation: rdBungee 4.6s linear var(--down) forwards;
+}
+
+.rd-build__letter.is-finale .rd-build__crew--bungee .rd-build__tool-arm {
+  animation: rdEndWave 0.45s linear calc(var(--down) + 4.4s) infinite alternate;
+}
+
+.rd-build__letter.is-finale .rd-build__crew--bungee .rd-build__back-arm {
+  animation: rdHoldL 0.3s linear var(--down) forwards;
+}
+
+@keyframes rdGearDrop {
+  to { transform: translateX(-50%) scaleY(1); }
+}
+
+@keyframes rdRopeSlide {
+  from { transform: translate(-50%, 0); }
+  to { transform: translate(-50%, 0.705em); }
+}
+
+@keyframes rdLadderDown {
+  to { transform: translate(-50%, 0.705em); }
+}
+
+@keyframes rdHoldR {
+  to { transform: rotate(-150deg); }
+}
+
+@keyframes rdHoldL {
+  to { transform: rotate(160deg); }
+}
+
+@keyframes rdBungee {
+  0% { transform: translate(-50%, 0) rotate(0deg); }
+  8% { transform: translate(-50%, -0.03em) rotate(0deg); }
+  16% { transform: translate(-50%, 0.02em) rotate(180deg); }
+  30% { transform: translate(-50%, 0.6em) rotate(180deg); }
+  42% { transform: translate(-50%, 0.3em) rotate(180deg); }
+  54% { transform: translate(-50%, 0.52em) rotate(180deg); }
+  64% { transform: translate(-50%, 0.38em) rotate(180deg); }
+  74% { transform: translate(-50%, 0.48em) rotate(180deg); }
+  84% { transform: translate(-50%, 0.42em) rotate(180deg); }
+  100% { transform: translate(-50%, 0.45em) rotate(180deg); }
+}
+
+/* Cord length tracks the jumper: scaleY = drop / 0.6em, same keyframe stops. */
+@keyframes rdCord {
+  0%, 8% { transform: translateX(-50%) scaleY(0); }
+  16% { transform: translateX(-50%) scaleY(0.033); }
+  30% { transform: translateX(-50%) scaleY(1); }
+  42% { transform: translateX(-50%) scaleY(0.5); }
+  54% { transform: translateX(-50%) scaleY(0.867); }
+  64% { transform: translateX(-50%) scaleY(0.633); }
+  74% { transform: translateX(-50%) scaleY(0.8); }
+  84% { transform: translateX(-50%) scaleY(0.7); }
+  100% { transform: translateX(-50%) scaleY(0.75); }
+}
+
+/* ---- More site vehicles ---- */
+.rd-build__mast { fill: none; stroke: #3a3d3c; stroke-width: 3; stroke-linecap: round; }
+.rd-build__pallet { fill: #a8773f; }
+.rd-build__mortar { fill: none; stroke: #e6d9bf; stroke-width: 0.8; }
+.rd-build__strap { fill: none; stroke: #2a2c2a; stroke-width: 1.4; }
+.rd-build__dirt { fill: #7a5a3c; }
+.rd-build__forks { transform-origin: 72px 40px; }
+.rd-build__blade { transform-origin: 66px 36px; }
+
+
+
+/* Forklift (during the build): brings a pallet of bricks to the T, lifts it, leaves. */
+
+
+
+
+
+
+/* Flatbed with steel beams (during the build): crosses the whole site right to left. */
+
+.rd-build--building .rd-build__flatbed {
+  transform: scaleX(-1);
+}
+
+
+
+
+/* Road roller (after the build): slowly flattens the ground left to right. */
+
+
+
+@keyframes rdSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Bulldozer (after the build): pushes earth back and forth under the V. */
+
+
+
+
+
+/* ---- Site traffic is driven from JS (driveFleet in BuildWordmark.jsx):
+   vehicles wait off-site, hidden, between random runs. ---- */
+.rd-build--building .rd-build__drive {
+  left: -20%;
+  opacity: 0;
+}
+
+.rd-build__flatbed,
+.rd-build__dozer {
+  transform: scaleX(-1); /* these face left and drive right to left */
+}
+
+/* ---- After the descent: step off the white letter, gear is pulled up.
+   Every stage starts the moment the previous one ends:
+   rope   drop 0-0.5s, slide 0.5-2.1s, walk + pull rope up from 2.1s
+   ladder drop 0-0.7s, climb 0.7-3.5s, walk + pull ladder up from 3.5s
+   --walk / --steps / --walk-step are measured in BuildWordmark.jsx. ---- */
+.rd-build__crew {
+  --walk: 1.2s;
+  --walk-step: 0.2s;
+  --steps: 6;
+}
+
+.rd-build__letter.is-finale .rd-build__gear--rope {
+  animation:
+    rdGearDrop 0.5s linear var(--down) forwards,
+    rdGearUp 0.7s linear calc(var(--down) + 2.1s) forwards;
+}
+
+.rd-build__letter.is-finale .rd-build__gear--ladder {
+  animation:
+    rdGearDrop 0.7s linear var(--down) forwards,
+    rdGearUp 0.9s linear calc(var(--down) + 3.5s) forwards;
+}
+
+.rd-build__letter.is-finale .rd-build__crew.rd-build__crew--rope {
+  animation:
+    rdRopeSlide 1.6s linear calc(var(--down) + 0.5s) forwards,
+    rdStepAside var(--walk) linear calc(var(--down) + 2.1s) forwards;
+}
+
+.rd-build__letter.is-finale .rd-build__crew.rd-build__crew--ladder {
+  animation:
+    rdLadderDown 2.8s linear calc(var(--down) + 0.7s) forwards,
+    rdStepAside var(--walk) linear calc(var(--down) + 3.5s) forwards;
+}
+
+/* Arms grab the rope/ladder while it drops, let go on landing. */
+.rd-build__letter.is-finale .rd-build__crew--rope .rd-build__tool-arm {
+  animation:
+    rdHoldR 0.3s linear calc(var(--down) + 0.2s) forwards,
+    rdLetGo 0.3s linear calc(var(--down) + 2.1s) forwards;
+}
+
+.rd-build__letter.is-finale .rd-build__crew--rope .rd-build__back-arm {
+  animation:
+    rdHoldL 0.3s linear calc(var(--down) + 0.2s) forwards,
+    rdLetGo 0.3s linear calc(var(--down) + 2.1s) forwards;
+}
+
+.rd-build__letter.is-finale .rd-build__crew--ladder .rd-build__tool-arm {
+  animation:
+    rdHoldR 0.3s linear calc(var(--down) + 0.4s) forwards,
+    rdLetGo 0.3s linear calc(var(--down) + 3.5s) forwards;
+}
+
+/* Legs: one step per rung on the ladder, steady steps while walking. */
+.rd-build__letter.is-finale .rd-build__crew--rope .rd-build__leg--l {
+  animation: rdBuildStep var(--walk-step) linear calc(var(--down) + 2.1s) var(--steps) alternate;
+}
+.rd-build__letter.is-finale .rd-build__crew--rope .rd-build__leg--r {
+  animation: rdBuildStep var(--walk-step) linear calc(var(--down) + 2.1s) var(--steps) alternate-reverse;
+}
+.rd-build__letter.is-finale .rd-build__crew--ladder .rd-build__leg--l {
+  animation:
+    rdBuildStep 0.175s linear calc(var(--down) + 0.7s) 16 alternate,
+    rdBuildStep var(--walk-step) linear calc(var(--down) + 3.5s) var(--steps) alternate;
+}
+.rd-build__letter.is-finale .rd-build__crew--ladder .rd-build__leg--r {
+  animation:
+    rdBuildStep 0.175s linear calc(var(--down) + 0.7s) 16 alternate-reverse,
+    rdBuildStep var(--walk-step) linear calc(var(--down) + 3.5s) var(--steps) alternate-reverse;
+}
+
+@keyframes rdGearUp {
+  from { transform: translateX(-50%) scaleY(1); opacity: 1; }
+  to { transform: translateX(-50%) scaleY(0); opacity: 0; }
+}
+
+@keyframes rdStepAside {
+  from { left: calc(var(--x) * 100%); }
+  to { left: calc(var(--to) * 100%); }
+}
+
+@keyframes rdLetGo {
+  to { transform: rotate(0deg); }
+}
+
+/* ---- Finishing: plaster coat down, paint coat up (same crew, same plank).
+   Delays here are relative to the moment a letter gets `is-finishing`
+   (the moment its own bricks are laid). --p0 = this letter's finishing start. ---- */
+.rd-build__letter {
+  --p0: 0s;
+  --coat: 2.6s;
+}
+
+.rd-build__plaster {
+  position: absolute;
+  inset: 0;
+  display: none;
+  color: #d3cab8;
+  pointer-events: none;
+}
+
+.rd-build__roller {
+  display: none;
+}
+
+.rd-build__roller-head {
+  fill: #efe7d6;
+  stroke: #17251f;
+  stroke-width: 0.6;
+}
+
+/* While bricks go up: no plaster or paint yet; plank and scaffold stay. */
+.rd-build--building .rd-build__plaster {
+  display: block;
+  clip-path: inset(0 -0.2em 100% -0.2em);
+}
+
+.rd-build--building .rd-build__finish {
+  opacity: 1;
+  animation: none;
+  clip-path: inset(100% -0.2em -0.1em -0.2em);
+}
+
+.rd-build--building .rd-build__plank {
+  animation: rdBuildFade 0.4s linear calc(var(--start) - 0.1s) both;
+}
+
+.rd-build--building .rd-build__scaffold {
+  animation: rdBuildScaffold calc(var(--build) * 0.8) linear calc(var(--start) - 0.35s) both;
+}
+
+/* Finishing. */
+.rd-build__letter.is-finishing .rd-build__plaster {
+  animation: rdPlasterOn var(--coat) linear var(--p0) forwards;
+}
+
+.rd-build__letter.is-finishing .rd-build__finish {
+  animation: rdPaintOn var(--coat) linear calc(var(--p0) + var(--coat)) forwards;
+}
+
+.rd-build__letter.is-finishing .rd-build__rider {
+  animation:
+    rdBuildRide var(--build) linear var(--start) both,
+    rdPaintDown var(--coat) linear var(--p0) forwards,
+    rdPaintUp var(--coat) linear calc(var(--p0) + var(--coat)) forwards;
+}
+
+.rd-build__letter.is-finishing .rd-build__plank {
+  animation:
+    rdBuildFade 0.4s linear calc(var(--start) - 0.1s) both,
+    rdBuildStrike 0.6s linear calc(var(--p0) + var(--coat) * 2) forwards;
+}
+
+.rd-build__letter.is-finishing .rd-build__scaffold {
+  animation:
+    rdBuildScaffold calc(var(--build) * 0.8) linear calc(var(--start) - 0.35s) both,
+    rdBuildStrike 0.8s linear calc(var(--p0) + var(--coat) * 2) forwards;
+}
+
+/* The crew walk across the plank while rolling, swap sides, and finish back
+   at their own spots on top of the letter. */
+.rd-build__letter.is-finishing .rd-build__crew {
+  animation: rdPaintSweep calc(var(--coat) * 2) linear var(--p0) both;
+}
+
+.rd-build__letter.is-finishing:not(.is-finale) .rd-build__worker .rd-build__tool,
+.rd-build__letter.is-finishing:not(.is-finale) .rd-build__worker .rd-build__flag,
+.rd-build__letter.is-finishing:not(.is-finale) .rd-build__worker .rd-build__metal,
+.rd-build__letter.is-finishing:not(.is-finale) .rd-build__worker .rd-build__brick,
+.rd-build__letter.is-finishing:not(.is-finale) .rd-build__worker .rd-build__tool-arm > rect,
+.rd-build__letter.is-finishing:not(.is-finale) .rd-build__worker .rd-build__tool-arm > .rd-build__handle {
+  display: none;
+}
+
+.rd-build__letter.is-finishing:not(.is-finale) .rd-build__rider .rd-build__roller {
+  display: inline;
+}
+
+.rd-build__letter.is-finishing:not(.is-finale) .rd-build__rider .rd-build__tool-arm {
+  animation: rdRoll 0.7s linear calc(var(--wd) * -1) infinite alternate;
+}
+
+.rd-build__letter.is-finishing:not(.is-finale) .rd-build__rider .rd-build__leg--l {
+  animation: rdBuildStep 0.3s linear infinite alternate;
+}
+
+.rd-build__letter.is-finishing:not(.is-finale) .rd-build__rider .rd-build__leg--r {
+  animation: rdBuildStep 0.3s linear infinite alternate-reverse;
+}
+
+@keyframes rdPlasterOn {
+  from { clip-path: inset(0 -0.2em 100% -0.2em); }
+  to { clip-path: inset(-0.2em -0.2em -0.1em -0.2em); }
+}
+
+@keyframes rdPaintOn {
+  from { clip-path: inset(100% -0.2em -0.1em -0.2em); }
+  to { clip-path: inset(-0.2em -0.2em -0.1em -0.2em); }
+}
+
+@keyframes rdPaintDown {
+  from { bottom: calc(100% - 0.02em); }
+  to { bottom: 0; }
+}
+
+@keyframes rdPaintUp {
+  from { bottom: 0; }
+  to { bottom: calc(100% - 0.02em); }
+}
+
+@keyframes rdPaintSweep {
+  0%, 100% { left: calc(var(--x) * 100%); }
+  50% { left: calc((1 - var(--x)) * 100%); }
+}
+
+@keyframes rdRoll {
+  from { transform: rotate(-30deg); }
+  to { transform: rotate(-115deg); }
+}
+
+/* ---- Idle: everything is done, workers roam at random (driven from JS,
+   roamLetter in BuildWordmark.jsx). The finale's CSS moves stop here so the
+   script owns each worker; the bungee jumper keeps hanging and waving. ---- */
+.rd-build__letter.is-idle .rd-build__rider .rd-build__crew:not(.rd-build__crew--bungee) {
+  animation: none;
+}
+
+.rd-build__letter.is-idle .rd-build__rider .rd-build__crew--rope,
+.rd-build__letter.is-idle .rd-build__rider .rd-build__crew--ladder {
+  transform: translate(-50%, 0.705em);
+}
+
+.rd-build__letter.is-idle .rd-build__rider .rd-build__crew:not(.rd-build__crew--bungee) .rd-build__worker,
+.rd-build__letter.is-idle .rd-build__rider .rd-build__crew:not(.rd-build__crew--bungee) .rd-build__worker * {
+  animation: none;
+}
+
+/* ---- Bungee jumper: once the bounce settles he keeps swinging gently on
+   the cord, pivoting where it is tied to the T's bar (cord and jumper share
+   that pivot, so he stays on the end of the cord). Starts right as the
+   bounce ends, at a steady pace. ---- */
+.rd-build__letter.is-finale .rd-build__gear--bungee {
+  animation:
+    rdCord 4.6s linear var(--down) forwards,
+    rdCordSwing 2.4s linear calc(var(--down) + 4.6s) infinite;
+}
+
+.rd-build__letter.is-finale .rd-build__crew.rd-build__crew--bungee {
+  animation:
+    rdBungee 4.6s linear var(--down) forwards,
+    rdBungeeSwing 2.4s linear calc(var(--down) + 4.6s) infinite;
+}
+
+@keyframes rdCordSwing {
+  0%, 100% { transform: translateX(-50%) rotate(0deg) scaleY(0.75); }
+  25% { transform: translateX(-50%) rotate(7deg) scaleY(0.75); }
+  75% { transform: translateX(-50%) rotate(-7deg) scaleY(0.75); }
+}
+
+@keyframes rdBungeeSwing {
+  0%, 100% { transform: translateX(-50%) rotate(0deg) translateY(0.45em) rotate(180deg); }
+  25% { transform: translateX(-50%) rotate(7deg) translateY(0.45em) rotate(180deg); }
+  75% { transform: translateX(-50%) rotate(-7deg) translateY(0.45em) rotate(180deg); }
+}
+
+/* Contact map: a static themed SVG (see scripts/build-contact-map.py),
+   centred on the site, so it fills the card identically on every screen and
+   the pin (at the card centre) is always on the location. */
+.rd-contact__mapimg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* The tint's colour-blend layer was for re-toning Google's map; the SVG is
+   already in the site palette. */
+.rd-contact__mapcard .rd-contact__maptint::before {
+  display: none;
+}
+
+.rd-contact__mapcredit {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2;
+  color: rgba(243, 240, 233, 0.5);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  pointer-events: none;
 }
