@@ -117,7 +117,7 @@ function RedesignNav() {
       <header className={`rd-nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
         <div className="rd-nav__inner">
           <a className="rd-brand" href="#rd-home" aria-label="THANVI Builders and Developers — home">
-            THANVI
+            THANVI Builders &amp; Developers
           </a>
 
           <nav className="rd-nav__links" aria-label="Main navigation">
